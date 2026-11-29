@@ -1,0 +1,15 @@
+{
+  "id": "__KAGGLE_USER__/tesis-tb-02-particiones",
+  "title": "tesis-tb-02-particiones",
+  "code_file": "particiones.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "vbookshelf/tbx11k-simplified"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

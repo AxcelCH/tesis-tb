@@ -49,7 +49,10 @@ jobs:
       - name: Enviar a Kaggle
         run: |
           [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN; [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY
-          kaggle kernels push -p "kaggle/$EXP" | tee push.log
+          ACC=""
+          if python -c "import json,sys;sys.exit(0 if str(json.load(open('kaggle/$EXP/kernel-metadata.json')).get('enable_gpu')).lower()=='true' else 1)"; then ACC="--accelerator NvidiaTeslaT4"; fi
+          echo "Acelerador: ${ACC:-CPU}"
+          kaggle kernels push -p "kaggle/$EXP" $ACC | tee push.log
           grep -qiE "successfully pushed|kernel version" push.log || { echo "El envío a Kaggle falló"; exit 1; }
 
       - name: Registrar estado
