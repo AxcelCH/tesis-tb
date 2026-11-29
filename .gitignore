@@ -7,3 +7,5 @@ __pycache__/
 data/
 kaggle.json
 .env
+prototipo/*.pt
+prototipo/modelo.json

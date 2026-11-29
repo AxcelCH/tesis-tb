@@ -1,0 +1,68 @@
+# Publica (o actualiza) el prototipo en Hugging Face Spaces: Lecxa/tesis-tb-tamizaje (público).
+# Descarga de Kaggle los pesos de YOLO (EXP-003) y del mejor clasificador (EXP-004), arma modelo.json y sube la carpeta prototipo/.
+# Requiere el secreto HF_TOKEN (token de escritura de Hugging Face de la cuenta Lecxa).
+name: Publicar prototipo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      SPACE: Lecxa/tesis-tb-tamizaje
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verificar secreto
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            NUM=$(gh issue list --state open --json number,title --jq '.[] | select(.title=="Avances") | .number' | head -1)
+            [ -n "$NUM" ] && gh issue comment "$NUM" --body "⚠️ No se pudo publicar el prototipo: falta el secreto HF_TOKEN en el repositorio. @${{ github.repository_owner }}"
+            exit 1
+          fi
+      - name: Descargar pesos de Kaggle y armar modelo.json
+        run: |
+          [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN; [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY
+          pip install --quiet "kaggle>=1.8.0" six huggingface_hub
+          mkdir -p k03 k04
+          kaggle kernels output "$KAGGLE_USERNAME/tesis-tb-03-yolo-baseline" -p k03 > /dev/null
+          kaggle kernels output "$KAGGLE_USERNAME/tesis-tb-04-clasificadores" -p k04 > /dev/null
+          python - <<'P'
+          import json, shutil, glob
+          r03 = json.load(open("k03/resumen.json")); r04 = json.load(open("k04/resumen.json"))
+          mejor = r04["mejor_modelo"]
+          shutil.copy(glob.glob("k03/**/best.pt", recursive=True)[0], "prototipo/yolo_best.pt")
+          shutil.copy(f"k04/clf_{mejor}.pt", "prototipo/clasificador.pt")
+          json.dump({"clasificador": mejor, "pesos_clasificador": "clasificador.pt", "pesos_yolo": "yolo_best.pt",
+                     "umbral_clasificador": r04["modelos"][mejor]["umbral_tb_val"],
+                     "umbral_yolo": r03["imagen_test"]["umbral_elegido_en_val"]},
+                    open("prototipo/modelo.json", "w"), indent=2)
+          print(open("prototipo/modelo.json").read())
+          P
+      - name: Subir a Hugging Face Spaces
+        run: |
+          python - <<'P'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          api.create_repo(os.environ["SPACE"], repo_type="space", space_sdk="gradio", private=False, exist_ok=True)
+          api.upload_folder(folder_path="prototipo", repo_id=os.environ["SPACE"], repo_type="space",
+                            commit_message="Actualizar prototipo desde GitHub Actions")
+          P
+      - name: Avisar
+        run: |
+          NUM=$(gh issue list --state open --json number,title --jq '.[] | select(.title=="Avances") | .number' | head -1)
+          [ -n "$NUM" ] && gh issue comment "$NUM" --body "🚀 Prototipo publicado: https://huggingface.co/spaces/$SPACE (tarda unos minutos en construirse). @${{ github.repository_owner }}"

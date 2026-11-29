@@ -76,6 +76,7 @@ jobs:
           if ! grep -qE '"estado": *"completado"' "resultados/$EXP/estado.json"; then
             echo "El experimento no terminó bien: la cola se detiene"; exit 0
           fi
+          if [ "$EXP" = "04_clasificadores" ]; then gh workflow run publicar_prototipo.yml || true; fi
           NEXT=$(python -c "import json,os;c=json.load(open('cola.json'))['cola'];print(next((e for e in c if not os.path.exists(f'resultados/{e}/estado.json')),''))")
           if [ -z "$NEXT" ]; then
             NUM=$(gh issue list --state open --json number,title --jq '.[] | select(.title=="Avances") | .number' | head -1)
