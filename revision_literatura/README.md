@@ -6,4 +6,6 @@
 | Base | B1 | B2 | B3 | Fecha |
 |---|---|---|---|---|
 | Scopus | 172 | 104 | 141 | 29/11/2026 |
-| PubMed | — | — | — | pendiente |
+| PubMed | 58 | 35 | 42 | 29/11/2026 |
+
+Unión: 553 identificados (incluye 1 por otros métodos) → 402 únicos → 400 para cribado (1 retractado y 1 preprint excluidos).
