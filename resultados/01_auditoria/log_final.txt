@@ -1,0 +1,40 @@
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s4426.png",
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test/unknown_187.png"
+      ]
+    ]
+  },
+  "casi_duplicados_por_umbral": {
+    "<= 16": {
+      "TBX11K vs TBX11K": 289,
+      "Shenzhen vs TBX11K": 336,
+      "Montgomery vs TBX11K": 65
+    },
+    "<= 0": {
+      "TBX11K vs TBX11K": 233,
+      "Shenzhen vs TBX11K": 166,
+      "Montgomery vs TBX11K": 23
+    },
+    "<= 4": {
+      "TBX11K vs TBX11K": 260,
+      "Shenzhen vs TBX11K": 335,
+      "Montgomery vs TBX11K": 63
+    },
+    "<= 8": {
+      "TBX11K vs TBX11K": 260,
+      "Shenzhen vs TBX11K": 335,
+      "Montgomery vs TBX11K": 65
+    },
+    "<= 12": {
+      "TBX11K vs TBX11K": 260,
+      "Shenzhen vs TBX11K": 335,
+      "Montgomery vs TBX11K": 65
+    }
+  },
+  "tiempo_s": 1187.4
+}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 331276 bytes to __results__.html

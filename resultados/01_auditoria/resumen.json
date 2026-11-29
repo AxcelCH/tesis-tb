@@ -1,0 +1,197 @@
+{
+  "experimento": "EXP-001",
+  "descripcion": "Auditoría de datos (CE1)",
+  "estructura": [
+    {
+      "carpeta": "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified",
+      "imagenes": 0,
+      "otros_tipos": [
+        ".csv"
+      ]
+    }
+  ],
+  "imagenes_por_fuente": {
+    "TBX11K": 11702,
+    "Shenzhen": 662,
+    "Montgomery": 138
+  },
+  "imagenes_por_carpeta": {
+    "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images": 8400,
+    "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test": 3302,
+    "datasets/kmader/pulmonary-chest-xray-abnormalities/ChinaSet_AllFiles/ChinaSet_AllFiles/CXR_png": 662,
+    "datasets/kmader/pulmonary-chest-xray-abnormalities/Montgomery/MontgomerySet/CXR_png": 138
+  },
+  "externos_por_etiqueta": {
+    "Montgomery:normal": 80,
+    "Montgomery:tb": 58,
+    "Shenzhen:normal": 326,
+    "Shenzhen:tb": 336
+  },
+  "csv": {
+    "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/data.csv": {
+      "filas": 8811,
+      "columnas": [
+        "fname",
+        "image_height",
+        "image_width",
+        "source",
+        "bbox",
+        "target",
+        "tb_type",
+        "image_type"
+      ],
+      "ejemplo": [
+        {
+          "fname": "h0001.png",
+          "image_height": "512",
+          "image_width": "512",
+          "source": "train",
+          "bbox": "none",
+          "target": "no_tb",
+          "tb_type": "none",
+          "image_type": "healthy"
+        },
+        {
+          "fname": "h0003.png",
+          "image_height": "512",
+          "image_width": "512",
+          "source": "train",
+          "bbox": "none",
+          "target": "no_tb",
+          "tb_type": "none",
+          "image_type": "healthy"
+        },
+        {
+          "fname": "h0005.png",
+          "image_height": "512",
+          "image_width": "512",
+          "source": "train",
+          "bbox": "none",
+          "target": "no_tb",
+          "tb_type": "none",
+          "image_type": "healthy"
+        }
+      ],
+      "columnas_categoricas": {
+        "image_height": {
+          "512": 8811
+        },
+        "image_width": {
+          "512": 8811
+        },
+        "source": {
+          "train": 6902,
+          "val": 1909
+        },
+        "target": {
+          "no_tb": 7600,
+          "tb": 1211
+        },
+        "tb_type": {
+          "none": 7600,
+          "active_tb": 972,
+          "latent_tb": 239
+        },
+        "image_type": {
+          "healthy": 3800,
+          "sick_but_no_tb": 3800,
+          "tb": 1211
+        }
+      },
+      "cruce": {
+        "512 | 512 | train": 6902,
+        "512 | 512 | val": 1909
+      }
+    }
+  },
+  "imagenes_ilegibles": [],
+  "duplicados_exactos": {
+    "grupos": 209,
+    "imagenes_involucradas": 418,
+    "entre_fuentes": 0,
+    "ejemplos": [
+      [
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s4074.png",
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test/unknown_1282.png"
+      ],
+      [
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s2378.png",
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test/unknown_2585.png"
+      ],
+      [
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s2945.png",
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s4702.png"
+      ],
+      [
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s3733.png",
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test/unknown_466.png"
+      ],
+      [
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s1750.png",
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test/unknown_3099.png"
+      ],
+      [
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s0450.png",
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s1770.png"
+      ],
+      [
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s3839.png",
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s3902.png"
+      ],
+      [
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s0876.png",
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test/unknown_906.png"
+      ],
+      [
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s4407.png",
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s4976.png"
+      ],
+      [
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s4426.png",
+        "datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test/unknown_187.png"
+      ]
+    ]
+  },
+  "casi_duplicados_por_umbral": {
+    "<= 16": {
+      "TBX11K vs TBX11K": 289,
+      "Shenzhen vs TBX11K": 336,
+      "Montgomery vs TBX11K": 65
+    },
+    "<= 0": {
+      "TBX11K vs TBX11K": 233,
+      "Shenzhen vs TBX11K": 166,
+      "Montgomery vs TBX11K": 23
+    },
+    "<= 4": {
+      "TBX11K vs TBX11K": 260,
+      "Shenzhen vs TBX11K": 335,
+      "Montgomery vs TBX11K": 63
+    },
+    "<= 8": {
+      "TBX11K vs TBX11K": 260,
+      "Shenzhen vs TBX11K": 335,
+      "Montgomery vs TBX11K": 65
+    },
+    "<= 12": {
+      "TBX11K vs TBX11K": 260,
+      "Shenzhen vs TBX11K": 335,
+      "Montgomery vs TBX11K": 65
+    }
+  },
+  "distancia_minima_al_vecino": {
+    "percentiles_misma_o_cualquier_fuente": {
+      "1": 0,
+      "5": 0,
+      "25": 24,
+      "50": 30
+    },
+    "percentiles_otra_fuente": {
+      "1": 0,
+      "5": 1,
+      "25": 33,
+      "50": 40
+    }
+  },
+  "tiempo_s": 1187.4
+}

@@ -1,0 +1,97 @@
+[{"stream_name":"stdout","time":5.307957462,"data":"hash 0/12502  (2s)\n"}
+,{"stream_name":"stdout","time":161.868186605,"data":"hash 2000/12502  (158s)\n"}
+,{"stream_name":"stdout","time":311.872943939,"data":"hash 4000/12502  (308s)\n"}
+,{"stream_name":"stdout","time":460.774381592,"data":"hash 6000/12502  (457s)\n"}
+,{"stream_name":"stdout","time":611.606735147,"data":"hash 8000/12502  (608s)\n"}
+,{"stream_name":"stdout","time":761.485213425,"data":"hash 10000/12502  (758s)\n"}
+,{"stream_name":"stdout","time":974.779600766,"data":"hash 12000/12502  (971s)\n"}
+,{"stream_name":"stdout","time":1174.001321447,"data":"comparación terminada (1170s), pares candidatos: 690\n"}
+,{"stream_name":"stdout","time":1191.078044208,"data":"{\n"}
+,{"stream_name":"stdout","time":1191.078132697,"data":"  \"imagenes_por_fuente\": {\n"}
+,{"stream_name":"stdout","time":1191.078142876,"data":"    \"TBX11K\": 11702,\n"}
+,{"stream_name":"stdout","time":1191.078149152,"data":"    \"Shenzhen\": 662,\n"}
+,{"stream_name":"stdout","time":1191.078154995,"data":"    \"Montgomery\": 138\n"}
+,{"stream_name":"stdout","time":1191.078160978,"data":"  },\n"}
+,{"stream_name":"stdout","time":1191.078166828,"data":"  \"duplicados_exactos\": {\n"}
+,{"stream_name":"stdout","time":1191.078172276,"data":"    \"grupos\": 209,\n"}
+,{"stream_name":"stdout","time":1191.078200447,"data":"    \"imagenes_involucradas\": 418,\n"}
+,{"stream_name":"stdout","time":1191.078205885,"data":"    \"entre_fuentes\": 0,\n"}
+,{"stream_name":"stdout","time":1191.078210867,"data":"    \"ejemplos\": [\n"}
+,{"stream_name":"stdout","time":1191.078216457,"data":"      [\n"}
+,{"stream_name":"stdout","time":1191.078222239,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s4074.png\",\n"}
+,{"stream_name":"stdout","time":1191.078227817,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test/unknown_1282.png\"\n"}
+,{"stream_name":"stdout","time":1191.078232958,"data":"      ],\n"}
+,{"stream_name":"stdout","time":1191.078237567,"data":"      [\n"}
+,{"stream_name":"stdout","time":1191.078242246,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s2378.png\",\n"}
+,{"stream_name":"stdout","time":1191.078247346,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test/unknown_2585.png\"\n"}
+,{"stream_name":"stdout","time":1191.078251974,"data":"      ],\n"}
+,{"stream_name":"stdout","time":1191.078256381,"data":"      [\n"}
+,{"stream_name":"stdout","time":1191.078261508,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s2945.png\",\n"}
+,{"stream_name":"stdout","time":1191.078267634,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s4702.png\"\n"}
+,{"stream_name":"stdout","time":1191.078272431,"data":"      ],\n"}
+,{"stream_name":"stdout","time":1191.078277956,"data":"      [\n"}
+,{"stream_name":"stdout","time":1191.078282983,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s3733.png\",\n"}
+,{"stream_name":"stdout","time":1191.078304398,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test/unknown_466.png\"\n"}
+,{"stream_name":"stdout","time":1191.078310691,"data":"      ],\n"}
+,{"stream_name":"stdout","time":1191.078315825,"data":"      [\n"}
+,{"stream_name":"stdout","time":1191.078320911,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s1750.png\",\n"}
+,{"stream_name":"stdout","time":1191.07832668,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test/unknown_3099.png\"\n"}
+,{"stream_name":"stdout","time":1191.078332204,"data":"      ],\n"}
+,{"stream_name":"stdout","time":1191.078390385,"data":"      [\n"}
+,{"stream_name":"stdout","time":1191.078395387,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s0450.png\",\n"}
+,{"stream_name":"stdout","time":1191.078399857,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s1770.png\"\n"}
+,{"stream_name":"stdout","time":1191.078404063,"data":"      ],\n"}
+,{"stream_name":"stdout","time":1191.078408049,"data":"      [\n"}
+,{"stream_name":"stdout","time":1191.078412265,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s3839.png\",\n"}
+,{"stream_name":"stdout","time":1191.078416663,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s3902.png\"\n"}
+,{"stream_name":"stdout","time":1191.078421331,"data":"      ],\n"}
+,{"stream_name":"stdout","time":1191.078425307,"data":"      [\n"}
+,{"stream_name":"stdout","time":1191.07842931,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s0876.png\",\n"}
+,{"stream_name":"stdout","time":1191.07843369,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test/unknown_906.png\"\n"}
+,{"stream_name":"stdout","time":1191.078438111,"data":"      ],\n"}
+,{"stream_name":"stdout","time":1191.0784425,"data":"      [\n"}
+,{"stream_name":"stdout","time":1191.07844642,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s4407.png\",\n"}
+,{"stream_name":"stdout","time":1191.078450775,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s4976.png\"\n"}
+,{"stream_name":"stdout","time":1191.078455209,"data":"      ],\n"}
+,{"stream_name":"stdout","time":1191.078459073,"data":"      [\n"}
+,{"stream_name":"stdout","time":1191.078463066,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/images/s4426.png\",\n"}
+,{"stream_name":"stdout","time":1191.078470236,"data":"        \"datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/test/unknown_187.png\"\n"}
+,{"stream_name":"stdout","time":1191.078474701,"data":"      ]\n"}
+,{"stream_name":"stdout","time":1191.078478676,"data":"    ]\n"}
+,{"stream_name":"stdout","time":1191.078482634,"data":"  },\n"}
+,{"stream_name":"stdout","time":1191.078486574,"data":"  \"casi_duplicados_por_umbral\": {\n"}
+,{"stream_name":"stdout","time":1191.078490772,"data":"    \"\u003c= 16\": {\n"}
+,{"stream_name":"stdout","time":1191.078495731,"data":"      \"TBX11K vs TBX11K\": 289,\n"}
+,{"stream_name":"stdout","time":1191.07850029,"data":"      \"Shenzhen vs TBX11K\": 336,\n"}
+,{"stream_name":"stdout","time":1191.078504564,"data":"      \"Montgomery vs TBX11K\": 65\n"}
+,{"stream_name":"stdout","time":1191.078508825,"data":"    },\n"}
+,{"stream_name":"stdout","time":1191.078512821,"data":"    \"\u003c= 0\": {\n"}
+,{"stream_name":"stdout","time":1191.078516937,"data":"      \"TBX11K vs TBX11K\": 233,\n"}
+,{"stream_name":"stdout","time":1191.078521111,"data":"      \"Shenzhen vs TBX11K\": 166,\n"}
+,{"stream_name":"stdout","time":1191.0785253,"data":"      \"Montgomery vs TBX11K\": 23\n"}
+,{"stream_name":"stdout","time":1191.078529488,"data":"    },\n"}
+,{"stream_name":"stdout","time":1191.078533452,"data":"    \"\u003c= 4\": {\n"}
+,{"stream_name":"stdout","time":1191.078537466,"data":"      \"TBX11K vs TBX11K\": 260,\n"}
+,{"stream_name":"stdout","time":1191.078542155,"data":"      \"Shenzhen vs TBX11K\": 335,\n"}
+,{"stream_name":"stdout","time":1191.078546704,"data":"      \"Montgomery vs TBX11K\": 63\n"}
+,{"stream_name":"stdout","time":1191.078550927,"data":"    },\n"}
+,{"stream_name":"stdout","time":1191.078554907,"data":"    \"\u003c= 8\": {\n"}
+,{"stream_name":"stdout","time":1191.0785633,"data":"      \"TBX11K vs TBX11K\": 260,\n"}
+,{"stream_name":"stdout","time":1191.078568043,"data":"      \"Shenzhen vs TBX11K\": 335,\n"}
+,{"stream_name":"stdout","time":1191.07857227,"data":"      \"Montgomery vs TBX11K\": 65\n"}
+,{"stream_name":"stdout","time":1191.078576377,"data":"    },\n"}
+,{"stream_name":"stdout","time":1191.078580248,"data":"    \"\u003c= 12\": {\n"}
+,{"stream_name":"stdout","time":1191.078584348,"data":"      \"TBX11K vs TBX11K\": 260,\n"}
+,{"stream_name":"stdout","time":1191.078588463,"data":"      \"Shenzhen vs TBX11K\": 335,\n"}
+,{"stream_name":"stdout","time":1191.078593051,"data":"      \"Montgomery vs TBX11K\": 65\n"}
+,{"stream_name":"stdout","time":1191.078597116,"data":"    }\n"}
+,{"stream_name":"stdout","time":1191.078601085,"data":"  },\n"}
+,{"stream_name":"stdout","time":1191.078605337,"data":"  \"tiempo_s\": 1187.4\n"}
+,{"stream_name":"stdout","time":1191.078609558,"data":"}\n"}
+,{"stream_name":"stderr","time":1194.956503989,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1194.956552095,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1195.390677261,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1195.390707767,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1198.306146621,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1199.754243707,"data":"[NbConvertApp] Writing 331276 bytes to __results__.html\n"}
+]

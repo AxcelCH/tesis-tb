@@ -1,1 +1,15 @@
-{"experimento":"01_auditoria","kernel":"jeremicortez/tesis-tb-01-auditoria","estado":"lanzado","lanzado":"2026-11-29T20:52:01Z"}
+{
+  "experimento": "01_auditoria",
+  "kernel": "jeremicortez/tesis-tb-01-auditoria",
+  "estado": "completado",
+  "lanzado": "2026-11-29T20:52:01Z",
+  "revisado": "2026-11-29T21:29:15Z",
+  "terminado": "2026-11-29T21:29:16Z",
+  "archivos": [
+    "tesis-tb-01-auditoria.log",
+    "pares_cercanos.csv",
+    "resumen.json",
+    "pares_cercanos.png"
+  ],
+  "omitidos": []
+}
