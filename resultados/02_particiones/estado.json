@@ -1,1 +1,14 @@
-{"experimento":"02_particiones","kernel":"jeremicortez/tesis-tb-02-particiones","estado":"lanzado","lanzado":"2026-11-29T21:38:57Z"}
+{
+  "experimento": "02_particiones",
+  "kernel": "jeremicortez/tesis-tb-02-particiones",
+  "estado": "completado",
+  "lanzado": "2026-11-29T21:38:57Z",
+  "revisado": "2026-11-29T21:53:09Z",
+  "terminado": "2026-11-29T21:53:10Z",
+  "archivos": [
+    "resumen.json",
+    "tesis-tb-02-particiones.log",
+    "splits.csv"
+  ],
+  "omitidos": []
+}

@@ -1,0 +1,67 @@
+[{"stream_name":"stdout","time":377.993499328,"data":"{\n"}
+,{"stream_name":"stdout","time":377.993562064,"data":"  \"experimento\": \"EXP-002\",\n"}
+,{"stream_name":"stdout","time":377.993569753,"data":"  \"csv\": \"/kaggle/input/datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/data.csv\",\n"}
+,{"stream_name":"stdout","time":377.99357347,"data":"  \"filas_csv\": 8811,\n"}
+,{"stream_name":"stdout","time":377.993576684,"data":"  \"ejemplos_bbox\": [\n"}
+,{"stream_name":"stdout","time":377.993579888,"data":"    \"{'xmin': 381.8337097167969, 'ymin': 126.8733901977539, 'width': 40.236907958984375, 'height': 44.565773010253906}\",\n"}
+,{"stream_name":"stdout","time":377.993583226,"data":"    \"{'xmin': 307.3073425292969, 'ymin': 62.050445556640625, 'width': 135.50369262695312, 'height': 146.6112823486328}\",\n"}
+,{"stream_name":"stdout","time":377.993586484,"data":"    \"{'xmin': 144.12008666992188, 'ymin': 52.93471908569336, 'width': 126.1787109375, 'height': 116.22550964355469}\"\n"}
+,{"stream_name":"stdout","time":377.99358982,"data":"  ],\n"}
+,{"stream_name":"stdout","time":377.993592937,"data":"  \"imagenes\": 8399,\n"}
+,{"stream_name":"stdout","time":377.993596036,"data":"  \"imagenes_por_clase\": {\n"}
+,{"stream_name":"stdout","time":377.99359902,"data":"    \"sano\": 3800,\n"}
+,{"stream_name":"stdout","time":377.993601917,"data":"    \"enfermo_no_tb\": 3800,\n"}
+,{"stream_name":"stdout","time":377.993604891,"data":"    \"tb\": 799\n"}
+,{"stream_name":"stdout","time":377.993607923,"data":"  },\n"}
+,{"stream_name":"stdout","time":377.993610661,"data":"  \"tb_sin_cajas\": 0,\n"}
+,{"stream_name":"stdout","time":377.993613618,"data":"  \"cajas_totales\": 1211,\n"}
+,{"stream_name":"stdout","time":377.993616544,"data":"  \"duplicados\": {\n"}
+,{"stream_name":"stdout","time":377.993619441,"data":"    \"pares_detectados\": 155,\n"}
+,{"stream_name":"stdout","time":377.993622482,"data":"    \"grupos_con_mas_de_una_imagen\": 155,\n"}
+,{"stream_name":"stdout","time":377.993625507,"data":"    \"imagenes_en_esos_grupos\": 310,\n"}
+,{"stream_name":"stdout","time":377.993628421,"data":"    \"grupos_con_clases_distintas\": 0,\n"}
+,{"stream_name":"stdout","time":377.993631356,"data":"    \"ejemplos_clases_distintas\": []\n"}
+,{"stream_name":"stdout","time":377.993634278,"data":"  },\n"}
+,{"stream_name":"stdout","time":377.993637083,"data":"  \"particiones\": {\n"}
+,{"stream_name":"stdout","time":377.99364005,"data":"    \"test\": {\n"}
+,{"stream_name":"stdout","time":377.993642917,"data":"      \"enfermo_no_tb\": 570,\n"}
+,{"stream_name":"stdout","time":377.993646796,"data":"      \"sano\": 570,\n"}
+,{"stream_name":"stdout","time":377.99365113,"data":"      \"tb\": 120\n"}
+,{"stream_name":"stdout","time":377.993655263,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.993658111,"data":"    \"train\": {\n"}
+,{"stream_name":"stdout","time":377.993661028,"data":"      \"enfermo_no_tb\": 2660,\n"}
+,{"stream_name":"stdout","time":377.993680288,"data":"      \"sano\": 2660,\n"}
+,{"stream_name":"stdout","time":377.993683454,"data":"      \"tb\": 559\n"}
+,{"stream_name":"stdout","time":377.993686961,"data":"    },\n"}
+,{"stream_name":"stdout","time":377.99368984,"data":"    \"val\": {\n"}
+,{"stream_name":"stdout","time":377.9936929,"data":"      \"enfermo_no_tb\": 570,\n"}
+,{"stream_name":"stdout","time":377.993695904,"data":"      \"sano\": 570,\n"}
+,{"stream_name":"stdout","time":377.993698874,"data":"      \"tb\": 120\n"}
+,{"stream_name":"stdout","time":377.99370206,"data":"    }\n"}
+,{"stream_name":"stdout","time":377.993704846,"data":"  },\n"}
+,{"stream_name":"stdout","time":377.993707621,"data":"  \"proporcion_tb_por_particion\": {\n"}
+,{"stream_name":"stdout","time":377.993717353,"data":"    \"test\": 0.0952,\n"}
+,{"stream_name":"stdout","time":377.99372065,"data":"    \"train\": 0.0951,\n"}
+,{"stream_name":"stdout","time":377.9937236,"data":"    \"val\": 0.0952\n"}
+,{"stream_name":"stdout","time":377.99372654,"data":"  },\n"}
+,{"stream_name":"stdout","time":377.993729338,"data":"  \"cajas_por_particion\": {\n"}
+,{"stream_name":"stdout","time":377.993732293,"data":"    \"test\": 175,\n"}
+,{"stream_name":"stdout","time":377.993735164,"data":"    \"train\": 854,\n"}
+,{"stream_name":"stdout","time":377.993738028,"data":"    \"val\": 182\n"}
+,{"stream_name":"stdout","time":377.9937409,"data":"  },\n"}
+,{"stream_name":"stdout","time":377.993743706,"data":"  \"CE1\": {\n"}
+,{"stream_name":"stdout","time":377.993746565,"data":"    \"grupos_partidos\": 0,\n"}
+,{"stream_name":"stdout","time":377.993749518,"data":"    \"pares_duplicados_entre_particiones\": 0,\n"}
+,{"stream_name":"stdout","time":377.993752658,"data":"    \"cumple\": true\n"}
+,{"stream_name":"stdout","time":377.993755538,"data":"  },\n"}
+,{"stream_name":"stdout","time":377.993758285,"data":"  \"semilla\": 42,\n"}
+,{"stream_name":"stdout","time":377.993761271,"data":"  \"umbral_dhash\": 8,\n"}
+,{"stream_name":"stdout","time":377.993764278,"data":"  \"tiempo_s\": 375.2\n"}
+,{"stream_name":"stdout","time":377.993767264,"data":"}\n"}
+,{"stream_name":"stderr","time":381.026726749,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":381.026762715,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":381.359340397,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":381.35936849,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":383.082874888,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":384.346062226,"data":"[NbConvertApp] Writing 316319 bytes to __results__.html\n"}
+]

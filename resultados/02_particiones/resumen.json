@@ -1,0 +1,60 @@
+{
+  "experimento": "EXP-002",
+  "csv": "/kaggle/input/datasets/vbookshelf/tbx11k-simplified/tbx11k-simplified/data.csv",
+  "filas_csv": 8811,
+  "ejemplos_bbox": [
+    "{'xmin': 381.8337097167969, 'ymin': 126.8733901977539, 'width': 40.236907958984375, 'height': 44.565773010253906}",
+    "{'xmin': 307.3073425292969, 'ymin': 62.050445556640625, 'width': 135.50369262695312, 'height': 146.6112823486328}",
+    "{'xmin': 144.12008666992188, 'ymin': 52.93471908569336, 'width': 126.1787109375, 'height': 116.22550964355469}"
+  ],
+  "imagenes": 8399,
+  "imagenes_por_clase": {
+    "sano": 3800,
+    "enfermo_no_tb": 3800,
+    "tb": 799
+  },
+  "tb_sin_cajas": 0,
+  "cajas_totales": 1211,
+  "duplicados": {
+    "pares_detectados": 155,
+    "grupos_con_mas_de_una_imagen": 155,
+    "imagenes_en_esos_grupos": 310,
+    "grupos_con_clases_distintas": 0,
+    "ejemplos_clases_distintas": []
+  },
+  "particiones": {
+    "test": {
+      "enfermo_no_tb": 570,
+      "sano": 570,
+      "tb": 120
+    },
+    "train": {
+      "enfermo_no_tb": 2660,
+      "sano": 2660,
+      "tb": 559
+    },
+    "val": {
+      "enfermo_no_tb": 570,
+      "sano": 570,
+      "tb": 120
+    }
+  },
+  "proporcion_tb_por_particion": {
+    "test": 0.0952,
+    "train": 0.0951,
+    "val": 0.0952
+  },
+  "cajas_por_particion": {
+    "test": 175,
+    "train": 854,
+    "val": 182
+  },
+  "CE1": {
+    "grupos_partidos": 0,
+    "pares_duplicados_entre_particiones": 0,
+    "cumple": true
+  },
+  "semilla": 42,
+  "umbral_dhash": 8,
+  "tiempo_s": 375.2
+}

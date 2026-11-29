@@ -1,0 +1,40 @@
+      "enfermo_no_tb": 570,
+      "sano": 570,
+      "tb": 120
+    },
+    "train": {
+      "enfermo_no_tb": 2660,
+      "sano": 2660,
+      "tb": 559
+    },
+    "val": {
+      "enfermo_no_tb": 570,
+      "sano": 570,
+      "tb": 120
+    }
+  },
+  "proporcion_tb_por_particion": {
+    "test": 0.0952,
+    "train": 0.0951,
+    "val": 0.0952
+  },
+  "cajas_por_particion": {
+    "test": 175,
+    "train": 854,
+    "val": 182
+  },
+  "CE1": {
+    "grupos_partidos": 0,
+    "pares_duplicados_entre_particiones": 0,
+    "cumple": true
+  },
+  "semilla": 42,
+  "umbral_dhash": 8,
+  "tiempo_s": 375.2
+}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 316319 bytes to __results__.html
