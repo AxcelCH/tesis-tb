@@ -34,7 +34,7 @@ jobs:
           python-version: "3.11"
 
       - name: Instalar Kaggle CLI
-        run: pip install --quiet kaggle
+        run: pip install --quiet "kaggle>=1.8.0"
 
       - name: Validar experimento
         run: |
@@ -42,13 +42,13 @@ jobs:
 
       - name: Poner el usuario de Kaggle en el metadata
         run: |
-          [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN
+          [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN; [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY
           sed -i "s/__KAGGLE_USER__/${KAGGLE_USERNAME}/g" "kaggle/$EXP/kernel-metadata.json"
           cat "kaggle/$EXP/kernel-metadata.json"
 
       - name: Enviar a Kaggle
         run: |
-          [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN
+          [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN; [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY
           kaggle kernels push -p "kaggle/$EXP" | tee push.log
           grep -qi "successfully pushed" push.log || { echo "El envío a Kaggle falló"; exit 1; }
 

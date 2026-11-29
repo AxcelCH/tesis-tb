@@ -40,8 +40,8 @@ jobs:
       - name: Revisar y descargar
         if: steps.pend.outputs.hay == 'si'
         run: |
-          [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN
-          pip install --quiet kaggle
+          [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN; [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY
+          pip install --quiet "kaggle>=1.8.0"
           python .github/scripts/recoger.py
 
       - name: Commit
