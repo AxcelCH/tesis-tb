@@ -24,7 +24,9 @@ resultados/<experimento>/  estado.json, resumen.json, gráficos y log_final.txt
 
 | Carpeta | ID | Qué hace | Acelerador |
 |---|---|---|---|
-| `01_auditoria` | EXP-001 | Estructura de los datos, conteos y duplicados (CE1) | CPU |
+| `01_auditoria` | EXP-001 | Estructura de los datos, conteos y duplicados | CPU |
+| `02_particiones` | EXP-002 | Particiones 70/15/15 agrupando duplicados (CE1) | CPU |
+| `03_yolo_baseline` | EXP-003 | Detector YOLO11s (CE2) | GPU T4 |
 
 ## Datos
 
