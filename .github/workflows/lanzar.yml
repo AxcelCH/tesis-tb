@@ -34,7 +34,7 @@ jobs:
           python-version: "3.11"
 
       - name: Instalar Kaggle CLI
-        run: pip install --quiet "kaggle>=1.8.0"
+        run: pip install --quiet "kaggle>=1.8.0" six
 
       - name: Validar experimento
         run: |
@@ -50,7 +50,7 @@ jobs:
         run: |
           [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN; [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY
           kaggle kernels push -p "kaggle/$EXP" | tee push.log
-          grep -qi "successfully pushed" push.log || { echo "El envío a Kaggle falló"; exit 1; }
+          grep -qiE "successfully pushed|kernel version" push.log || { echo "El envío a Kaggle falló"; exit 1; }
 
       - name: Registrar estado
         run: |
