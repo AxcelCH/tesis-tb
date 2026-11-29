@@ -1,1 +1,7 @@
-{"experimento":"03_yolo_baseline","kernel":"jeremicortez/tesis-tb-03-yolo-baseline","estado":"lanzado","lanzado":"2026-11-29T21:54:21Z"}
+{
+  "experimento": "03_yolo_baseline",
+  "kernel": "jeremicortez/tesis-tb-03-yolo-baseline",
+  "estado": "en_curso",
+  "lanzado": "2026-11-29T21:54:21Z",
+  "revisado": "2026-11-29T22:24:28Z"
+}
