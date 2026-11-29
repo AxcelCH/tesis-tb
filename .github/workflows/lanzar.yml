@@ -12,13 +12,13 @@ on:
 
 permissions:
   contents: write
-
-concurrency:
-  group: repo-commits
-  cancel-in-progress: false
+  issues: write
 
 jobs:
   lanzar:
+    concurrency:
+      group: repo-commits
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -68,3 +68,10 @@ jobs:
           git commit -m "Lanzado: $EXP"
           git pull --rebase
           git push
+
+  seguir:
+    needs: lanzar
+    uses: ./.github/workflows/seguir.yml
+    with:
+      experimento: ${{ inputs.experimento }}
+    secrets: inherit

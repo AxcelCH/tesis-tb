@@ -1,0 +1,69 @@
+# Sigue un experimento lanzado: revisa Kaggle cada 10 minutos hasta que termine (máx. ~5 h 40 min),
+# descarga los resultados livianos, hace commit y publica un aviso en el issue "Avances".
+# Se llama solo desde "Lanzar experimento"; también se puede correr a mano con el nombre de la carpeta.
+name: Seguir experimento
+
+on:
+  workflow_call:
+    inputs:
+      experimento:
+        type: string
+        required: true
+    secrets:
+      KAGGLE_USERNAME:
+        required: false
+      KAGGLE_KEY:
+        required: false
+      KAGGLE_API_TOKEN:
+        required: false
+  workflow_dispatch:
+    inputs:
+      experimento:
+        description: "Carpeta del experimento (ej. 03_yolo_baseline)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  seguir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      AVISO_MENCION: ${{ github.repository_owner }}
+      EXP: ${{ inputs.experimento }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Esperar a Kaggle y recoger
+        run: |
+          [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN; [ -z "$KAGGLE_KEY" ] && unset KAGGLE_KEY
+          pip install --quiet "kaggle>=1.8.0" six
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in $(seq 1 33); do
+            git pull --quiet --rebase || true
+            python .github/scripts/recoger.py "$EXP"
+            if grep -qE '"estado": *"(completado|error|cancelado)"' "resultados/$EXP/estado.json"; then
+              echo "Terminado"; break
+            fi
+            sleep 600
+          done
+
+      - name: Commit
+        if: always()
+        run: |
+          git add resultados
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Resultados: $EXP"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

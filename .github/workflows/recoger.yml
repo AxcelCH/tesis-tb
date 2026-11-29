@@ -1,4 +1,4 @@
-# Revisa cada hora los experimentos lanzados. Si terminaron, descarga sus resultados
+# Respaldo: revisa cada hora los experimentos lanzados. Si terminaron, descarga sus resultados
 # (solo archivos livianos) a resultados/<experimento>/ y hace commit.
 name: Recoger resultados
 
@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: repo-commits
@@ -22,13 +23,15 @@ jobs:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      AVISO_MENCION: ${{ github.repository_owner }}
     steps:
       - uses: actions/checkout@v4
 
       - name: ¿Hay experimentos pendientes?
         id: pend
         run: |
-          P=$(grep -lE '"estado":"(lanzado|en_curso)"' resultados/*/estado.json 2>/dev/null || true)
+          P=$(grep -lE '"estado": *"(lanzado|en_curso)"' resultados/*/estado.json 2>/dev/null || true)
           echo "$P"
           if [ -z "$P" ]; then echo "hay=no" >> "$GITHUB_OUTPUT"; else echo "hay=si" >> "$GITHUB_OUTPUT"; fi
 

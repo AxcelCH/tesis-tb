@@ -9,6 +9,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import sys
 from datetime import datetime, timezone
 
 EXT_OK = {".json", ".csv", ".png", ".jpg", ".txt", ".log", ".md", ".yaml", ".yml"}
@@ -63,7 +64,70 @@ def cola_log(destino, n=40):
         f.write("\n".join(texto.splitlines()[-n:]))
 
 
+ICONO = {"completado": "✅", "error": "❌", "cancelado": "⚠️"}
+DUENO = os.environ.get("AVISO_MENCION", "")  # usuario de GitHub a mencionar (ej. AxcelCH)
+
+
+def resumen_corto(destino, max_items=25):
+    """Aplana resumen.json y devuelve las métricas escalares más útiles."""
+    ruta = os.path.join(destino, "resumen.json")
+    if not os.path.exists(ruta):
+        return []
+    with open(ruta, encoding="utf-8") as f:
+        datos = json.load(f)
+    items = []
+
+    def recorrer(x, pref=""):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                recorrer(v, f"{pref}.{k}" if pref else str(k))
+        elif isinstance(x, (int, float, bool)) or (isinstance(x, str) and len(x) < 60):
+            if isinstance(x, float):
+                x = round(x, 4)
+            items.append((pref, x))
+
+    recorrer(datos)
+    return items[:max_items]
+
+
+def avisar(est, destino):
+    """Comenta en el issue "Avances" (lo crea si no existe). Requiere gh y GH_TOKEN."""
+    if not os.environ.get("GH_TOKEN"):
+        print("Sin GH_TOKEN: no se envía aviso")
+        return
+    exp, estado = est["experimento"], est["estado"]
+    lineas = [f"### {ICONO.get(estado, 'ℹ️')} {exp}: {estado}",
+              f"Lanzado {est.get('lanzado', '?')} · terminado {est.get('terminado', '?')}", ""]
+    metricas = resumen_corto(destino)
+    if metricas:
+        lineas += ["| Métrica | Valor |", "|---|---|"] + [f"| `{k}` | {v} |" for k, v in metricas]
+    if estado != "completado":
+        cola = os.path.join(destino, "log_final.txt")
+        if os.path.exists(cola):
+            with open(cola, encoding="utf-8", errors="ignore") as f:
+                lineas += ["", "Últimas líneas del log:", "```", *f.read().splitlines()[-15:], "```"]
+    lineas += ["", f"Archivos: `resultados/{exp}/`"]
+    if DUENO:
+        lineas += ["", f"@{DUENO}"]
+    cuerpo = "\n".join(lineas)
+    r = subprocess.run(["gh", "issue", "list", "--search", "Avances in:title", "--state", "open",
+                        "--json", "number,title", "--jq", '.[] | select(.title=="Avances") | .number'],
+                       capture_output=True, text=True)
+    num = r.stdout.strip().splitlines()[0] if r.stdout.strip() else ""
+    if not num:
+        r = subprocess.run(["gh", "issue", "create", "--title", "Avances",
+                            "--body", "Aquí se publica un resumen cada vez que termina un experimento."],
+                           capture_output=True, text=True)
+        num = r.stdout.strip().rsplit("/", 1)[-1]
+        print("Issue creado:", r.stdout.strip(), r.stderr.strip())
+    r = subprocess.run(["gh", "issue", "comment", num, "--body", cuerpo], capture_output=True, text=True)
+    print("Aviso:", r.stdout.strip(), r.stderr.strip())
+
+
+solo = sys.argv[1] if len(sys.argv) > 1 else None  # opcional: revisar solo un experimento
 for archivo in sorted(glob.glob("resultados/*/estado.json")):
+    if solo and os.path.basename(os.path.dirname(archivo)) != solo:
+        continue
     with open(archivo, encoding="utf-8") as f:
         est = json.load(f)
     if est.get("estado") not in ("lanzado", "en_curso"):
@@ -76,6 +140,7 @@ for archivo in sorted(glob.glob("resultados/*/estado.json")):
         guardados, omitidos = descargar(est["kernel"], destino)
         cola_log(destino)
         est.update(estado=nuevo, terminado=ahora(), archivos=guardados, omitidos=omitidos)
+        avisar(est, destino)
     elif nuevo == "en_curso":
         est["estado"] = "en_curso"
     with open(archivo, "w", encoding="utf-8") as f:
