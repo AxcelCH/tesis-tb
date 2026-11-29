@@ -2,7 +2,7 @@
 
 Código de la tesis **"Detección de lesiones de tuberculosis pulmonar y evaluación de explicaciones visuales en radiografías de tórax mediante aprendizaje profundo, Lima 2026"** (FISI – UNMSM).
 
-Autor: Jeremi Axcel Cortez Hijar · Asesor: Santiago Domingo Moquillaza Henríquez
+
 
 ## Cómo funciona
 
