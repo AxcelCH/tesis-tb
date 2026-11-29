@@ -1,0 +1,56 @@
+# Revisa cada hora los experimentos lanzados. Si terminaron, descarga sus resultados
+# (solo archivos livianos) a resultados/<experimento>/ y hace commit.
+name: Recoger resultados
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-commits
+  cancel-in-progress: false
+
+jobs:
+  recoger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ¿Hay experimentos pendientes?
+        id: pend
+        run: |
+          P=$(grep -lE '"estado":"(lanzado|en_curso)"' resultados/*/estado.json 2>/dev/null || true)
+          echo "$P"
+          if [ -z "$P" ]; then echo "hay=no" >> "$GITHUB_OUTPUT"; else echo "hay=si" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-python@v5
+        if: steps.pend.outputs.hay == 'si'
+        with:
+          python-version: "3.11"
+
+      - name: Revisar y descargar
+        if: steps.pend.outputs.hay == 'si'
+        run: |
+          [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN
+          pip install --quiet kaggle
+          python .github/scripts/recoger.py
+
+      - name: Commit
+        if: steps.pend.outputs.hay == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resultados
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Resultados: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push

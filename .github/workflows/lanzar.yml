@@ -1,0 +1,67 @@
+# Lanza un experimento en Kaggle (GPU o CPU según su kernel-metadata.json).
+# Uso: pestaña Actions → "Lanzar experimento" → Run workflow → escribir la carpeta (ej. 01_auditoria).
+name: Lanzar experimento
+
+on:
+  workflow_dispatch:
+    inputs:
+      experimento:
+        description: "Carpeta dentro de kaggle/ (ej. 01_auditoria)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-commits
+  cancel-in-progress: false
+
+jobs:
+  lanzar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      EXP: ${{ inputs.experimento }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar Kaggle CLI
+        run: pip install --quiet kaggle
+
+      - name: Validar experimento
+        run: |
+          test -f "kaggle/$EXP/kernel-metadata.json" || { echo "No existe kaggle/$EXP/kernel-metadata.json"; exit 1; }
+
+      - name: Poner el usuario de Kaggle en el metadata
+        run: |
+          [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN
+          sed -i "s/__KAGGLE_USER__/${KAGGLE_USERNAME}/g" "kaggle/$EXP/kernel-metadata.json"
+          cat "kaggle/$EXP/kernel-metadata.json"
+
+      - name: Enviar a Kaggle
+        run: |
+          [ -z "$KAGGLE_API_TOKEN" ] && unset KAGGLE_API_TOKEN
+          kaggle kernels push -p "kaggle/$EXP" | tee push.log
+          grep -qi "successfully pushed" push.log || { echo "El envío a Kaggle falló"; exit 1; }
+
+      - name: Registrar estado
+        run: |
+          git checkout -- "kaggle/$EXP/kernel-metadata.json"
+          mkdir -p "resultados/$EXP"
+          KID=$(python -c "import json;print(json.load(open('kaggle/$EXP/kernel-metadata.json'))['id'].replace('__KAGGLE_USER__','${KAGGLE_USERNAME}'))")
+          printf '{"experimento":"%s","kernel":"%s","estado":"lanzado","lanzado":"%s"}\n' \
+            "$EXP" "$KID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "resultados/$EXP/estado.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "resultados/$EXP/estado.json"
+          git commit -m "Lanzado: $EXP"
+          git pull --rebase
+          git push

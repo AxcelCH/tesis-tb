@@ -1,0 +1,16 @@
+{
+  "id": "__KAGGLE_USER__/tesis-tb-01-auditoria",
+  "title": "tesis-tb-01-auditoria",
+  "code_file": "auditoria.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "vbookshelf/tbx11k-simplified",
+    "kmader/pulmonary-chest-xray-abnormalities"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
