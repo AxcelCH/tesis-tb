@@ -1,0 +1,11 @@
+{
+  "descripcion": "Orden de ejecución automática. Al terminar uno con éxito, seguir.yml lanza el siguiente que aún no tenga resultados/<exp>/estado.json.",
+  "cola": [
+    "04_clasificadores",
+    "03b_yolo_particion_ingenua",
+    "06_explicaciones",
+    "08_prueba_externa",
+    "09_evaluacion_final",
+    "07_yolo11m"
+  ]
+}

@@ -26,6 +26,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 
 jobs:
   seguir:
@@ -67,3 +68,19 @@ jobs:
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git commit -m "Resultados: $EXP"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+
+      - name: Lanzar el siguiente de la cola
+        if: success()
+        run: |
+          git pull --quiet --rebase || true
+          if ! grep -qE '"estado": *"completado"' "resultados/$EXP/estado.json"; then
+            echo "El experimento no terminó bien: la cola se detiene"; exit 0
+          fi
+          NEXT=$(python -c "import json,os;c=json.load(open('cola.json'))['cola'];print(next((e for e in c if not os.path.exists(f'resultados/{e}/estado.json')),''))")
+          if [ -z "$NEXT" ]; then
+            NUM=$(gh issue list --state open --json number,title --jq '.[] | select(.title=="Avances") | .number' | head -1)
+            [ -n "$NUM" ] && gh issue comment "$NUM" --body "🏁 Cola de experimentos terminada. Tablas finales en \`resultados/09_evaluacion_final/tablas.md\`. @$AVISO_MENCION"
+            exit 0
+          fi
+          echo "Siguiente: $NEXT"
+          gh workflow run lanzar.yml -f experimento="$NEXT"

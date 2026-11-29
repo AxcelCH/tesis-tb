@@ -1,0 +1,13 @@
+{
+  "id": "__KAGGLE_USER__/tesis-tb-09-evaluacion-final",
+  "title": "tesis-tb-09-evaluacion-final",
+  "code_file": "evaluacion_final.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["__KAGGLE_USER__/tesis-tb-02-particiones", "__KAGGLE_USER__/tesis-tb-03-yolo-baseline", "__KAGGLE_USER__/tesis-tb-03b-yolo-particion-ingenua", "__KAGGLE_USER__/tesis-tb-04-clasificadores", "__KAGGLE_USER__/tesis-tb-06-explicaciones", "__KAGGLE_USER__/tesis-tb-08-prueba-externa"]
+}

@@ -42,7 +42,12 @@ Se fija **antes** de entrenar los modelos (regla de oro de la bitácora). Cualqu
 | EXP-001 | Auditoría de datos | CPU | CE1 (insumo) |
 | EXP-002 | Particiones | CPU | CE1 |
 | EXP-003 | YOLO11s baseline | GPU | CE2 |
+| EXP-003b | YOLO11s con partición ingenua por imagen (efecto de la fuga, D-023) | GPU | CE1 (aporte) |
 | EXP-004 | Clasificadores (DenseNet-XRV, EfficientNet-B0) | GPU | CE3 |
-| EXP-005 | Evaluación interna + externa con bootstrap | GPU | CE2, CE3 |
+| EXP-005 | *Fusionado en EXP-009* | — | — |
 | EXP-006 | Explicaciones (3 métodos) + PC1 | GPU | CE4, PC1 |
 | EXP-007 | YOLO11m (variante) | GPU | CE2 |
+| EXP-008 | Prueba externa Shenzhen + Montgomery deduplicados, umbral de val | GPU | CE3 |
+| EXP-009 | Evaluación final: IC 95 % bootstrap, perfil OMS, PC1, PC2, tablas | CPU | CE2–CE4 |
+
+La cola automática (`cola.json`) los corre en este orden: 004 → 003b → 006 → 008 → 009 → 007.

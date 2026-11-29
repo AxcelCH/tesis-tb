@@ -1,0 +1,13 @@
+{
+  "id": "__KAGGLE_USER__/tesis-tb-06-explicaciones",
+  "title": "tesis-tb-06-explicaciones",
+  "code_file": "explicaciones.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["vbookshelf/tbx11k-simplified"],
+  "competition_sources": [],
+  "kernel_sources": ["__KAGGLE_USER__/tesis-tb-02-particiones", "__KAGGLE_USER__/tesis-tb-03-yolo-baseline", "__KAGGLE_USER__/tesis-tb-04-clasificadores"]
+}

@@ -27,6 +27,14 @@ resultados/<experimento>/  estado.json, resumen.json, gráficos y log_final.txt
 | `01_auditoria` | EXP-001 | Estructura de los datos, conteos y duplicados | CPU |
 | `02_particiones` | EXP-002 | Particiones 70/15/15 agrupando duplicados (CE1) | CPU |
 | `03_yolo_baseline` | EXP-003 | Detector YOLO11s (CE2) | GPU T4 |
+| `03b_yolo_particion_ingenua` | EXP-003b | Mismo YOLO con partición ingenua (efecto de la fuga) | GPU T4 |
+| `04_clasificadores` | EXP-004 | DenseNet-121 (XRV) y EfficientNet-B0, 3 clases (CE3) | GPU T4 |
+| `06_explicaciones` | EXP-006 | Grad-CAM, Grad-CAM++, EigenCAM vs cajas; YOLO en test (CE4, PC1, PC2) | GPU T4 |
+| `07_yolo11m` | EXP-007 | Variante YOLO11m | GPU T4 |
+| `08_prueba_externa` | EXP-008 | Shenzhen + Montgomery deduplicados (CE3 externo) | GPU T4 |
+| `09_evaluacion_final` | EXP-009 | IC 95 %, perfil OMS, PC1, PC2 y tablas finales | CPU |
+
+**Cola automática:** `cola.json`. Al terminar cada experimento, `seguir.yml` publica un resumen en el issue "Avances" y lanza el siguiente.
 
 ## Datos
 

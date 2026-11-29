@@ -1,0 +1,13 @@
+{
+  "id": "__KAGGLE_USER__/tesis-tb-08-prueba-externa",
+  "title": "tesis-tb-08-prueba-externa",
+  "code_file": "prueba_externa.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["vbookshelf/tbx11k-simplified", "kmader/pulmonary-chest-xray-abnormalities"],
+  "competition_sources": [],
+  "kernel_sources": ["__KAGGLE_USER__/tesis-tb-03-yolo-baseline", "__KAGGLE_USER__/tesis-tb-04-clasificadores"]
+}

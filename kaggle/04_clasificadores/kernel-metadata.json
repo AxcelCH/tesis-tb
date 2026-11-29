@@ -1,0 +1,13 @@
+{
+  "id": "__KAGGLE_USER__/tesis-tb-04-clasificadores",
+  "title": "tesis-tb-04-clasificadores",
+  "code_file": "clasificadores.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["vbookshelf/tbx11k-simplified"],
+  "competition_sources": [],
+  "kernel_sources": ["__KAGGLE_USER__/tesis-tb-02-particiones"]
+}

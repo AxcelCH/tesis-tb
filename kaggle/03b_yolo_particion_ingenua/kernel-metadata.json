@@ -1,0 +1,17 @@
+{
+  "id": "__KAGGLE_USER__/tesis-tb-03b-yolo-particion-ingenua",
+  "title": "tesis-tb-03b-yolo-particion-ingenua",
+  "code_file": "yolo_particion_ingenua.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "vbookshelf/tbx11k-simplified"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "__KAGGLE_USER__/tesis-tb-02-particiones"
+  ]
+}
