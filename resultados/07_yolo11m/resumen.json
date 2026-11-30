@@ -1,0 +1,47 @@
+{
+  "experimento": "EXP-007",
+  "config": {
+    "modelo": "yolo11m.pt",
+    "imgsz": 512,
+    "epochs": 80,
+    "patience": 20,
+    "batch": 16,
+    "seed": 42
+  },
+  "imagenes": {
+    "train": 5879,
+    "val": 1260,
+    "test": 1260
+  },
+  "cajas": {
+    "test": 175,
+    "train": 854,
+    "val": 182
+  },
+  "val": {
+    "AP50": 0.5177,
+    "AP50_95": 0.2216,
+    "precision": 0.6451,
+    "recall": 0.4945
+  },
+  "test_todas": {
+    "AP50": 0.4945,
+    "AP50_95": 0.2087,
+    "precision": 0.5535,
+    "recall": 0.4818
+  },
+  "test_solo_tb": {
+    "AP50": 0.5121,
+    "AP50_95": 0.2171,
+    "precision": 0.5689,
+    "recall": 0.4902
+  },
+  "CE2_cumple": false,
+  "imagen_test": {
+    "AUC": 0.9555,
+    "umbral_elegido_en_val": 0.063,
+    "sensibilidad": 0.8667,
+    "especificidad": 0.9614
+  },
+  "tiempo_min": 152.8
+}
