@@ -97,40 +97,40 @@
     "Shenzhen:densenet_xrv": {
       "n": 662,
       "umbral": 0.7468,
-      "AUC": 0.4969,
+      "AUC": 0.8134,
       "AUC_IC95": [
-        0.4517,
-        0.5405
+        0.7811,
+        0.8467
       ],
-      "sensibilidad": 0.9375,
+      "sensibilidad": 0.7202,
       "sens_IC95": [
-        0.9104,
-        0.9628
+        0.6726,
+        0.7672
       ],
-      "especificidad": 0.0644,
+      "especificidad": 0.7914,
       "espec_IC95": [
-        0.0401,
-        0.0929
+        0.7461,
+        0.8355
       ],
       "cumple_OMS": false
     },
     "Shenzhen:effnet_b0": {
       "n": 662,
       "umbral": 0.9985,
-      "AUC": 0.3855,
+      "AUC": 0.6247,
       "AUC_IC95": [
-        0.3418,
-        0.4298
+        0.5812,
+        0.6661
       ],
-      "sensibilidad": 0.7113,
+      "sensibilidad": 0.5744,
       "sens_IC95": [
-        0.6608,
-        0.7578
+        0.5197,
+        0.6269
       ],
-      "especificidad": 0.1258,
+      "especificidad": 0.5736,
       "espec_IC95": [
-        0.0896,
-        0.1605
+        0.5195,
+        0.6272
       ],
       "cumple_OMS": false
     },
@@ -157,10 +157,10 @@
     "Montgomery:densenet_xrv": {
       "n": 138,
       "umbral": 0.7468,
-      "AUC": 0.5155,
+      "AUC": 0.5228,
       "AUC_IC95": [
-        0.4205,
-        0.616
+        0.4289,
+        0.6239
       ],
       "sensibilidad": 0.0345,
       "sens_IC95": [
@@ -177,20 +177,20 @@
     "Montgomery:effnet_b0": {
       "n": 138,
       "umbral": 0.9985,
-      "AUC": 0.6655,
+      "AUC": 0.6595,
       "AUC_IC95": [
-        0.5707,
-        0.7616
+        0.5613,
+        0.7556
       ],
-      "sensibilidad": 0.2069,
+      "sensibilidad": 0.2414,
       "sens_IC95": [
-        0.1111,
-        0.3148
+        0.1395,
+        0.3529
       ],
-      "especificidad": 0.925,
+      "especificidad": 0.9375,
       "espec_IC95": [
-        0.8642,
-        0.9753
+        0.8809,
+        0.9867
       ],
       "cumple_OMS": false
     },
@@ -217,40 +217,40 @@
     "ambas:densenet_xrv": {
       "n": 800,
       "umbral": 0.7468,
-      "AUC": 0.5246,
+      "AUC": 0.7466,
       "AUC_IC95": [
-        0.484,
-        0.5655
+        0.7094,
+        0.7822
       ],
-      "sensibilidad": 0.8046,
+      "sensibilidad": 0.6193,
       "sens_IC95": [
-        0.7647,
-        0.8442
+        0.5722,
+        0.6675
       ],
-      "especificidad": 0.2463,
+      "especificidad": 0.83,
       "espec_IC95": [
-        0.205,
-        0.2881
+        0.7925,
+        0.8643
       ],
       "cumple_OMS": false
     },
     "ambas:effnet_b0": {
       "n": 800,
       "umbral": 0.9985,
-      "AUC": 0.4507,
+      "AUC": 0.6343,
       "AUC_IC95": [
-        0.408,
-        0.4903
+        0.5951,
+        0.6729
       ],
-      "sensibilidad": 0.6371,
+      "sensibilidad": 0.5254,
       "sens_IC95": [
-        0.5867,
-        0.6825
+        0.4753,
+        0.5739
       ],
-      "especificidad": 0.2833,
+      "especificidad": 0.6453,
       "espec_IC95": [
-        0.243,
-        0.3281
+        0.5991,
+        0.6936
       ],
       "cumple_OMS": false
     }
