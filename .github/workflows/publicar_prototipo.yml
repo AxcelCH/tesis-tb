@@ -1,4 +1,4 @@
-# Publica (o actualiza) el prototipo en Hugging Face Spaces: Lecxa/tesis-tb-tamizaje (público).
+# Publica (o actualiza) el prototipo en Hugging Face Spaces: Lecxa/cxr-diagnosis (público; reemplaza la demo anterior, que queda en el historial).
 # Descarga de Kaggle los pesos de YOLO (EXP-003) y del mejor clasificador (EXP-004), arma modelo.json y sube la carpeta prototipo/.
 # Hardware: ZeroGPU (lo único gratuito para Spaces Gradio en cuentas personales desde 2026).
 # Requiere el secreto HF_TOKEN (token de escritura de Hugging Face de la cuenta Lecxa).
@@ -21,7 +21,7 @@ jobs:
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       GH_TOKEN: ${{ github.token }}
-      SPACE: Lecxa/tesis-tb-tamizaje
+      SPACE: Lecxa/cxr-diagnosis
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -59,9 +59,14 @@ jobs:
           import os
           from huggingface_hub import HfApi
           api = HfApi(token=os.environ["HF_TOKEN"])
-          api.create_repo(os.environ["SPACE"], repo_type="space", space_sdk="gradio", space_hardware="zero-a10g", private=False, exist_ok=True)
-          api.upload_folder(folder_path="prototipo", repo_id=os.environ["SPACE"], repo_type="space",
-                            commit_message="Actualizar prototipo desde GitHub Actions")
+          sp = os.environ["SPACE"]
+          api.upload_folder(folder_path="prototipo", repo_id=sp, repo_type="space", delete_patterns="*",
+                            commit_message="Prototipo de la tesis (TB): YOLO11 + clasificador + Grad-CAM")
+          try:
+              api.request_space_hardware(sp, "zero-a10g")
+          except Exception as e:
+              print("Aviso al fijar hardware:", e)
+          print("Estado:", api.get_space_runtime(sp))
           P
       - name: Avisar
         run: |
