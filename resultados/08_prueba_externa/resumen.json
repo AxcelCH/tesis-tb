@@ -1,5 +1,23 @@
 {
   "experimento": "EXP-008",
+  "version": 2,
+  "diagnostico_carga": {
+    "Montgomery": {
+      "modos": {
+        "L": 138
+      },
+      "media": 0.443,
+      "max": 1.0
+    },
+    "Shenzhen": {
+      "modos": {
+        "P": 635,
+        "RGB": 27
+      },
+      "media": 0.461,
+      "max": 1.0
+    }
+  },
   "externas_total": 800,
   "quitadas_casi_duplicado": 0,
   "quitadas_por_fuente": {},
@@ -14,6 +32,10 @@
     "densenet_xrv": 0.7468,
     "effnet_b0": 0.9985
   },
+  "control_auc_tbx_test": {
+    "densenet_xrv": 0.9958,
+    "effnet_b0": 0.9997
+  },
   "metricas": {
     "Shenzhen:yolo": {
       "AUC": 0.9624,
@@ -22,15 +44,15 @@
       "n": 662
     },
     "Shenzhen:densenet_xrv": {
-      "AUC": 0.4969,
-      "sensibilidad": 0.9375,
-      "especificidad": 0.0644,
+      "AUC": 0.8134,
+      "sensibilidad": 0.7202,
+      "especificidad": 0.7914,
       "n": 662
     },
     "Shenzhen:effnet_b0": {
-      "AUC": 0.3855,
-      "sensibilidad": 0.7113,
-      "especificidad": 0.1258,
+      "AUC": 0.6247,
+      "sensibilidad": 0.5744,
+      "especificidad": 0.5736,
       "n": 662
     },
     "Montgomery:yolo": {
@@ -40,15 +62,15 @@
       "n": 138
     },
     "Montgomery:densenet_xrv": {
-      "AUC": 0.5155,
+      "AUC": 0.5228,
       "sensibilidad": 0.0345,
       "especificidad": 0.9875,
       "n": 138
     },
     "Montgomery:effnet_b0": {
-      "AUC": 0.6655,
-      "sensibilidad": 0.2069,
-      "especificidad": 0.925,
+      "AUC": 0.6595,
+      "sensibilidad": 0.2414,
+      "especificidad": 0.9375,
       "n": 138
     },
     "ambas:yolo": {
@@ -58,17 +80,17 @@
       "n": 800
     },
     "ambas:densenet_xrv": {
-      "AUC": 0.5246,
-      "sensibilidad": 0.8046,
-      "especificidad": 0.2463,
+      "AUC": 0.7466,
+      "sensibilidad": 0.6193,
+      "especificidad": 0.83,
       "n": 800
     },
     "ambas:effnet_b0": {
-      "AUC": 0.4507,
-      "sensibilidad": 0.6371,
-      "especificidad": 0.2833,
+      "AUC": 0.6343,
+      "sensibilidad": 0.5254,
+      "especificidad": 0.6453,
       "n": 800
     }
   },
-  "tiempo_min": 19.2
+  "tiempo_min": 21.0
 }
