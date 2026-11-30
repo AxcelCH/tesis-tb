@@ -4,5 +4,4 @@ ultralytics
 timm
 torchxrayvision
 grad-cam
-gradio
 matplotlib

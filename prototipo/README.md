@@ -5,6 +5,7 @@ colorFrom: blue
 colorTo: gray
 sdk: gradio
 app_file: app.py
+python_version: "3.12"
 pinned: false
 license: mit
 ---

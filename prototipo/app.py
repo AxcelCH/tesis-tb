@@ -5,6 +5,7 @@ cajas de lesión del detector YOLO, mapa de calor Grad-CAM del clasificador y ti
 Uso académico: NO es un dispositivo médico ni reemplaza el diagnóstico de un profesional.
 """
 import json, time
+import spaces
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as F, gradio as gr
 from PIL import Image, ImageDraw
 import torchxrayvision as xrv, timm
@@ -36,10 +37,22 @@ class Clf(nn.Module):
         return self.head(F.adaptive_avg_pool2d(F.relu(self.body(x)), 1).flatten(1))
 
 
+DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 clf = Clf(CFG["clasificador"]).eval()
 clf.load_state_dict(torch.load(CFG["pesos_clasificador"], map_location="cpu"))
-cam = GradCAM(model=clf, target_layers=[clf.capa_cam()])
-yolo = YOLO(CFG["pesos_yolo"])
+clf.to(DEV)
+yolo = YOLO(CFG["pesos_yolo"])   # el detector corre en CPU (~0,5 s a 512 px)
+
+
+@spaces.GPU(duration=20)
+def clasificar(x):
+    """Probabilidades y mapa Grad-CAM de la clase TB. Devuelve solo arreglos numpy (cruzan el límite de proceso)."""
+    x = x.to(DEV)
+    with torch.no_grad():
+        p = F.softmax(clf(x), 1)[0].cpu().numpy()
+    with GradCAM(model=clf, target_layers=[clf.capa_cam()]) as cam:
+        h = cam(input_tensor=x, targets=[ClassifierOutputTarget(2)])[0]
+    return p, h
 
 
 def analizar(imagen):
@@ -49,14 +62,12 @@ def analizar(imagen):
     gris = imagen.convert("L")
     base = gris.resize((TAM, TAM), Image.BILINEAR)
     x = torch.from_numpy(np.asarray(gris.resize((IMG, IMG), Image.BILINEAR), dtype=np.float32) / 255.0)[None, None]
-    with torch.no_grad():
-        p = F.softmax(clf(x), 1)[0].numpy()
-    h = cam(input_tensor=x, targets=[ClassifierOutputTarget(2)])[0]
+    p, h = clasificar(x)
     h = np.asarray(Image.fromarray(h.astype(np.float32)).resize((TAM, TAM), Image.BILINEAR))
     calor = (cm.jet(h)[..., :3] * 255).astype(np.uint8)
     mapa = Image.blend(base.convert("RGB"), Image.fromarray(calor), 0.35)
 
-    det = yolo.predict(base.convert("RGB"), imgsz=TAM, conf=CFG["umbral_yolo"], verbose=False)[0]
+    det = yolo.predict(base.convert("RGB"), imgsz=TAM, conf=CFG["umbral_yolo"], device="cpu", verbose=False)[0]
     cajas = base.convert("RGB"); d = ImageDraw.Draw(cajas)
     for (x0, y0, x1, y1), c in zip(det.boxes.xyxy.numpy(), det.boxes.conf.numpy()):
         d.rectangle([x0, y0, x1, y1], outline=(255, 40, 40), width=3)

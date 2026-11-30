@@ -1,5 +1,6 @@
 # Publica (o actualiza) el prototipo en Hugging Face Spaces: Lecxa/tesis-tb-tamizaje (público).
 # Descarga de Kaggle los pesos de YOLO (EXP-003) y del mejor clasificador (EXP-004), arma modelo.json y sube la carpeta prototipo/.
+# Hardware: ZeroGPU (lo único gratuito para Spaces Gradio en cuentas personales desde 2026).
 # Requiere el secreto HF_TOKEN (token de escritura de Hugging Face de la cuenta Lecxa).
 name: Publicar prototipo
 
@@ -58,7 +59,7 @@ jobs:
           import os
           from huggingface_hub import HfApi
           api = HfApi(token=os.environ["HF_TOKEN"])
-          api.create_repo(os.environ["SPACE"], repo_type="space", space_sdk="gradio", private=False, exist_ok=True)
+          api.create_repo(os.environ["SPACE"], repo_type="space", space_sdk="gradio", space_hardware="zero-a10g", private=False, exist_ok=True)
           api.upload_folder(folder_path="prototipo", repo_id=os.environ["SPACE"], repo_type="space",
                             commit_message="Actualizar prototipo desde GitHub Actions")
           P
