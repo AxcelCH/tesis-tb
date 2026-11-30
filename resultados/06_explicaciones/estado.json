@@ -1,1 +1,16 @@
-{"experimento":"06_explicaciones","kernel":"jeremicortez/tesis-tb-06-explicaciones","estado":"lanzado","lanzado":"2026-11-30T01:26:00Z"}
+{
+  "experimento": "06_explicaciones",
+  "kernel": "jeremicortez/tesis-tb-06-explicaciones",
+  "estado": "completado",
+  "lanzado": "2026-11-30T01:26:00Z",
+  "revisado": "2026-11-30T01:36:23Z",
+  "terminado": "2026-11-30T01:36:25Z",
+  "archivos": [
+    "resumen.json",
+    "xai_por_imagen.csv",
+    "tesis-tb-06-explicaciones.log",
+    "ejemplos_explicaciones.png",
+    "yolo_pred_test.csv"
+  ],
+  "omitidos": []
+}

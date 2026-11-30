@@ -1,0 +1,40 @@
+    "densenet_xrv:gradcam": {
+      "pointing": 0.225,
+      "energia": 0.1412,
+      "iou": 0.1596
+    },
+    "densenet_xrv:gradcampp": {
+      "pointing": 0.225,
+      "energia": 0.1504,
+      "iou": 0.1653
+    },
+    "effnet_b0:eigencam": {
+      "pointing": 0.3833,
+      "energia": 0.2492,
+      "iou": 0.1537
+    },
+    "effnet_b0:gradcam": {
+      "pointing": 0.5917,
+      "energia": 0.1472,
+      "iou": 0.2004
+    },
+    "effnet_b0:gradcampp": {
+      "pointing": 0.5833,
+      "energia": 0.1469,
+      "iou": 0.1978
+    },
+    "yolo": {
+      "pointing": 0.925,
+      "energia": NaN,
+      "iou": 0.538
+    }
+  },
+  "CE4_cumple": false,
+  "tiempo_min": 3.2
+}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 324706 bytes to __results__.html

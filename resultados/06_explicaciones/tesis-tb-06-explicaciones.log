@@ -1,0 +1,57 @@
+[{"stream_name":"stdout","time":30.269974226,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
+,{"stream_name":"stdout","time":30.2700164,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":30.270020984,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings\n"}
+,{"stream_name":"stdout","time":34.465127002,"data":"Downloading weights...\n"}
+,{"stream_name":"stdout","time":34.465190177,"data":"If this fails you can run `wget https://github.com/mlmed/torchxrayvision/releases/download/v1/nih-pc-chex-mimic_ch-google-openi-kaggle-densenet121-d121-tw-lr001-rot45-tr15-sc15-seed0-best.pt -O /root/.torchxrayvision/models_data/nih-pc-chex-mimic_ch-google-openi-kaggle-densenet121-d121-tw-lr001-rot45-tr15-sc15-seed0-best.pt`\n"}
+,{"stream_name":"stdout","time":35.321432246,"data":"\r[█.................................................]\r[███...............................................]\r[█████.............................................]\r[███████...........................................]\r[█████████.........................................]\r[███████████.......................................]\r[████████████......................................]\r[██████████████....................................]\r[████████████████..................................]\r[██████████████████................................]\r[████████████████████..............................]\r[██████████████████████............................]\r[████████████████████████..........................]\r[█████████████████████████.........................]\r[███████████████████████████.......................]\r[█████████████████████████████.....................]\r[███████████████████████████████...................]\r[█████████████████████████████████.................]\r[███████████████████████████████████...............]\r[████████████████████████████████████..............]\r[██████████████████████████████████████............]\r[████████████████████████████████████████..........]\r[██████████████████████████████████████████........]\r[████████████████████████████████████████████......]\r[██████████████████████████████████████████████....]\r[████████████████████████████████████████████████..]\r[█████████████████████████████████████████████████.]\r[██████████████████████████████████████████████████]\n"}
+,{"stream_name":"stdout","time":195.740258745,"data":"{\n"}
+,{"stream_name":"stdout","time":195.740304667,"data":"  \"experimento\": \"EXP-006\",\n"}
+,{"stream_name":"stdout","time":195.74031001,"data":"  \"imagenes_tb_con_cajas\": 120,\n"}
+,{"stream_name":"stdout","time":195.740314228,"data":"  \"umbral_yolo\": 0.1944,\n"}
+,{"stream_name":"stdout","time":195.74031829,"data":"  \"por_fuente\": {\n"}
+,{"stream_name":"stdout","time":195.740322189,"data":"    \"densenet_xrv:eigencam\": {\n"}
+,{"stream_name":"stdout","time":195.740325846,"data":"      \"pointing\": 0.2333,\n"}
+,{"stream_name":"stdout","time":195.740330123,"data":"      \"energia\": 0.1666,\n"}
+,{"stream_name":"stdout","time":195.740334279,"data":"      \"iou\": 0.136\n"}
+,{"stream_name":"stdout","time":195.740338382,"data":"    },\n"}
+,{"stream_name":"stdout","time":195.740342278,"data":"    \"densenet_xrv:gradcam\": {\n"}
+,{"stream_name":"stdout","time":195.740346178,"data":"      \"pointing\": 0.225,\n"}
+,{"stream_name":"stdout","time":195.740350516,"data":"      \"energia\": 0.1412,\n"}
+,{"stream_name":"stdout","time":195.740354446,"data":"      \"iou\": 0.1596\n"}
+,{"stream_name":"stdout","time":195.74035854,"data":"    },\n"}
+,{"stream_name":"stdout","time":195.740362014,"data":"    \"densenet_xrv:gradcampp\": {\n"}
+,{"stream_name":"stdout","time":195.740365872,"data":"      \"pointing\": 0.225,\n"}
+,{"stream_name":"stdout","time":195.740369625,"data":"      \"energia\": 0.1504,\n"}
+,{"stream_name":"stdout","time":195.740373438,"data":"      \"iou\": 0.1653\n"}
+,{"stream_name":"stdout","time":195.740377092,"data":"    },\n"}
+,{"stream_name":"stdout","time":195.740380592,"data":"    \"effnet_b0:eigencam\": {\n"}
+,{"stream_name":"stdout","time":195.740384181,"data":"      \"pointing\": 0.3833,\n"}
+,{"stream_name":"stdout","time":195.740388041,"data":"      \"energia\": 0.2492,\n"}
+,{"stream_name":"stdout","time":195.740391801,"data":"      \"iou\": 0.1537\n"}
+,{"stream_name":"stdout","time":195.740396248,"data":"    },\n"}
+,{"stream_name":"stdout","time":195.740399866,"data":"    \"effnet_b0:gradcam\": {\n"}
+,{"stream_name":"stdout","time":195.740403523,"data":"      \"pointing\": 0.5917,\n"}
+,{"stream_name":"stdout","time":195.740407421,"data":"      \"energia\": 0.1472,\n"}
+,{"stream_name":"stdout","time":195.740411631,"data":"      \"iou\": 0.2004\n"}
+,{"stream_name":"stdout","time":195.740415355,"data":"    },\n"}
+,{"stream_name":"stdout","time":195.740419178,"data":"    \"effnet_b0:gradcampp\": {\n"}
+,{"stream_name":"stdout","time":195.740423344,"data":"      \"pointing\": 0.5833,\n"}
+,{"stream_name":"stdout","time":195.740427182,"data":"      \"energia\": 0.1469,\n"}
+,{"stream_name":"stdout","time":195.740431242,"data":"      \"iou\": 0.1978\n"}
+,{"stream_name":"stdout","time":195.740435289,"data":"    },\n"}
+,{"stream_name":"stdout","time":195.740439218,"data":"    \"yolo\": {\n"}
+,{"stream_name":"stdout","time":195.740443521,"data":"      \"pointing\": 0.925,\n"}
+,{"stream_name":"stdout","time":195.740447513,"data":"      \"energia\": NaN,\n"}
+,{"stream_name":"stdout","time":195.740451533,"data":"      \"iou\": 0.538\n"}
+,{"stream_name":"stdout","time":195.740455577,"data":"    }\n"}
+,{"stream_name":"stdout","time":195.740459067,"data":"  },\n"}
+,{"stream_name":"stdout","time":195.74046243,"data":"  \"CE4_cumple\": false,\n"}
+,{"stream_name":"stdout","time":195.740466642,"data":"  \"tiempo_min\": 3.2\n"}
+,{"stream_name":"stdout","time":195.740470646,"data":"}\n"}
+,{"stream_name":"stderr","time":202.826828821,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":202.826866442,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":203.027912474,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":203.027934462,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":203.772274405,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":204.726700694,"data":"[NbConvertApp] Writing 324706 bytes to __results__.html\n"}
+]
