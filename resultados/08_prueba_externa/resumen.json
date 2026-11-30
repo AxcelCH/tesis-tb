@@ -1,0 +1,74 @@
+{
+  "experimento": "EXP-008",
+  "externas_total": 800,
+  "quitadas_casi_duplicado": 0,
+  "quitadas_por_fuente": {},
+  "evaluadas": {
+    "Montgomery:normal": 80,
+    "Montgomery:tb": 58,
+    "Shenzhen:normal": 326,
+    "Shenzhen:tb": 336
+  },
+  "umbrales": {
+    "yolo": 0.1944,
+    "densenet_xrv": 0.7468,
+    "effnet_b0": 0.9985
+  },
+  "metricas": {
+    "Shenzhen:yolo": {
+      "AUC": 0.9624,
+      "sensibilidad": 0.6607,
+      "especificidad": 0.9847,
+      "n": 662
+    },
+    "Shenzhen:densenet_xrv": {
+      "AUC": 0.4969,
+      "sensibilidad": 0.9375,
+      "especificidad": 0.0644,
+      "n": 662
+    },
+    "Shenzhen:effnet_b0": {
+      "AUC": 0.3855,
+      "sensibilidad": 0.7113,
+      "especificidad": 0.1258,
+      "n": 662
+    },
+    "Montgomery:yolo": {
+      "AUC": 0.9088,
+      "sensibilidad": 0.6034,
+      "especificidad": 1.0,
+      "n": 138
+    },
+    "Montgomery:densenet_xrv": {
+      "AUC": 0.5155,
+      "sensibilidad": 0.0345,
+      "especificidad": 0.9875,
+      "n": 138
+    },
+    "Montgomery:effnet_b0": {
+      "AUC": 0.6655,
+      "sensibilidad": 0.2069,
+      "especificidad": 0.925,
+      "n": 138
+    },
+    "ambas:yolo": {
+      "AUC": 0.9548,
+      "sensibilidad": 0.6523,
+      "especificidad": 0.9877,
+      "n": 800
+    },
+    "ambas:densenet_xrv": {
+      "AUC": 0.5246,
+      "sensibilidad": 0.8046,
+      "especificidad": 0.2463,
+      "n": 800
+    },
+    "ambas:effnet_b0": {
+      "AUC": 0.4507,
+      "sensibilidad": 0.6371,
+      "especificidad": 0.2833,
+      "n": 800
+    }
+  },
+  "tiempo_min": 19.2
+}
