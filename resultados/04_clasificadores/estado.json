@@ -1,1 +1,22 @@
-{"experimento":"04_clasificadores","kernel":"jeremicortez/tesis-tb-04-clasificadores","estado":"lanzado","lanzado":"2026-11-29T23:34:16Z"}
+{
+  "experimento": "04_clasificadores",
+  "kernel": "jeremicortez/tesis-tb-04-clasificadores",
+  "estado": "completado",
+  "lanzado": "2026-11-29T23:34:16Z",
+  "revisado": "2026-11-30T00:04:33Z",
+  "terminado": "2026-11-30T00:04:36Z",
+  "archivos": [
+    "historia_densenet_xrv.csv",
+    "tesis-tb-04-clasificadores.log",
+    "prob_effnet_b0_val.csv",
+    "historia_effnet_b0.csv",
+    "prob_effnet_b0_test.csv",
+    "resumen.json",
+    "prob_densenet_xrv_test.csv",
+    "prob_densenet_xrv_val.csv"
+  ],
+  "omitidos": [
+    "clf_effnet_b0.pt",
+    "clf_densenet_xrv.pt"
+  ]
+}

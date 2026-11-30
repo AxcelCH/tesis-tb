@@ -1,0 +1,152 @@
+{
+  "experimento": "EXP-004",
+  "config": {
+    "img": 384,
+    "epochs": 20,
+    "patience": 5,
+    "batch": 32,
+    "lr": 0.0003,
+    "seed": 42
+  },
+  "imagenes": {
+    "train": 5879,
+    "test": 1260,
+    "val": 1260
+  },
+  "modelos": {
+    "densenet_xrv": {
+      "umbral_tb_val": 0.7468,
+      "mejor_auc_tb_val": 0.9954,
+      "epocas": 12,
+      "val": {
+        "AUC_tb": 0.9954,
+        "AUC_macro_ovr": 0.9963,
+        "F1_por_clase": {
+          "sano": 0.9895,
+          "enfermo_no_tb": 0.9634,
+          "tb": 0.888
+        },
+        "exactitud": 0.9675,
+        "matriz_confusion": [
+          [
+            564,
+            6,
+            0
+          ],
+          [
+            6,
+            540,
+            24
+          ],
+          [
+            0,
+            5,
+            115
+          ]
+        ],
+        "sensibilidad_tb": 0.9,
+        "especificidad_tb": 0.9895
+      },
+      "test": {
+        "AUC_tb": 0.9968,
+        "AUC_macro_ovr": 0.9982,
+        "F1_por_clase": {
+          "sano": 0.9904,
+          "enfermo_no_tb": 0.9705,
+          "tb": 0.8915
+        },
+        "exactitud": 0.9714,
+        "matriz_confusion": [
+          [
+            566,
+            4,
+            0
+          ],
+          [
+            4,
+            543,
+            23
+          ],
+          [
+            3,
+            2,
+            115
+          ]
+        ],
+        "sensibilidad_tb": 0.9083,
+        "especificidad_tb": 0.9956
+      },
+      "minutos": 18.1
+    },
+    "effnet_b0": {
+      "umbral_tb_val": 0.9985,
+      "mejor_auc_tb_val": 0.9995,
+      "epocas": 13,
+      "val": {
+        "AUC_tb": 0.9995,
+        "AUC_macro_ovr": 0.9995,
+        "F1_por_clase": {
+          "sano": 0.9903,
+          "enfermo_no_tb": 0.9886,
+          "tb": 0.936
+        },
+        "exactitud": 0.9841,
+        "matriz_confusion": [
+          [
+            559,
+            4,
+            7
+          ],
+          [
+            0,
+            564,
+            6
+          ],
+          [
+            0,
+            3,
+            117
+          ]
+        ],
+        "sensibilidad_tb": 0.9,
+        "especificidad_tb": 1.0
+      },
+      "test": {
+        "AUC_tb": 0.9997,
+        "AUC_macro_ovr": 0.9993,
+        "F1_por_clase": {
+          "sano": 0.9894,
+          "enfermo_no_tb": 0.9833,
+          "tb": 0.9333
+        },
+        "exactitud": 0.981,
+        "matriz_confusion": [
+          [
+            558,
+            7,
+            5
+          ],
+          [
+            0,
+            559,
+            11
+          ],
+          [
+            0,
+            1,
+            119
+          ]
+        ],
+        "sensibilidad_tb": 0.9167,
+        "especificidad_tb": 1.0
+      },
+      "minutos": 10.6
+    }
+  },
+  "mejor_modelo": "effnet_b0",
+  "CE3_cumple_test": {
+    "densenet_xrv": true,
+    "effnet_b0": true
+  },
+  "tiempo_min": 29.4
+}
