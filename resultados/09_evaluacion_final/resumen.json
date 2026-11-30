@@ -1,0 +1,358 @@
+{
+  "experimento": "EXP-009",
+  "bootstrap": 2000,
+  "CE2": {
+    "AP50": 0.6843,
+    "IC95": [
+      0.6096,
+      0.7647
+    ],
+    "AP50_ultralytics": 0.6634,
+    "cumple": true,
+    "nota": "AP50 recalculado (101 puntos, conf ≥ 0,01) para poder remuestrear"
+  },
+  "CE3_interno": {
+    "yolo": {
+      "n": 1260,
+      "umbral": 0.1944,
+      "AUC": 0.9818,
+      "AUC_IC95": [
+        0.9651,
+        0.9941
+      ],
+      "sensibilidad": 0.825,
+      "sens_IC95": [
+        0.7524,
+        0.8917
+      ],
+      "especificidad": 0.9895,
+      "espec_IC95": [
+        0.9834,
+        0.9948
+      ],
+      "cumple_OMS": false
+    },
+    "densenet_xrv": {
+      "n": 1260,
+      "umbral": 0.7468,
+      "AUC": 0.9968,
+      "AUC_IC95": [
+        0.9941,
+        0.9988
+      ],
+      "sensibilidad": 0.9083,
+      "sens_IC95": [
+        0.8519,
+        0.9549
+      ],
+      "especificidad": 0.9956,
+      "espec_IC95": [
+        0.9912,
+        0.9991
+      ],
+      "cumple_OMS": true
+    },
+    "effnet_b0": {
+      "n": 1260,
+      "umbral": 0.9985,
+      "AUC": 0.9997,
+      "AUC_IC95": [
+        0.9992,
+        1.0
+      ],
+      "sensibilidad": 0.9167,
+      "sens_IC95": [
+        0.8624,
+        0.9649
+      ],
+      "especificidad": 1.0,
+      "espec_IC95": [
+        1.0,
+        1.0
+      ],
+      "cumple_OMS": true
+    }
+  },
+  "CE3_externo": {
+    "Shenzhen:yolo": {
+      "n": 662,
+      "umbral": 0.1944,
+      "AUC": 0.9624,
+      "AUC_IC95": [
+        0.9486,
+        0.9747
+      ],
+      "sensibilidad": 0.6607,
+      "sens_IC95": [
+        0.6103,
+        0.7086
+      ],
+      "especificidad": 0.9847,
+      "espec_IC95": [
+        0.9693,
+        0.9969
+      ],
+      "cumple_OMS": false
+    },
+    "Shenzhen:densenet_xrv": {
+      "n": 662,
+      "umbral": 0.7468,
+      "AUC": 0.4969,
+      "AUC_IC95": [
+        0.4517,
+        0.5405
+      ],
+      "sensibilidad": 0.9375,
+      "sens_IC95": [
+        0.9104,
+        0.9628
+      ],
+      "especificidad": 0.0644,
+      "espec_IC95": [
+        0.0401,
+        0.0929
+      ],
+      "cumple_OMS": false
+    },
+    "Shenzhen:effnet_b0": {
+      "n": 662,
+      "umbral": 0.9985,
+      "AUC": 0.3855,
+      "AUC_IC95": [
+        0.3418,
+        0.4298
+      ],
+      "sensibilidad": 0.7113,
+      "sens_IC95": [
+        0.6608,
+        0.7578
+      ],
+      "especificidad": 0.1258,
+      "espec_IC95": [
+        0.0896,
+        0.1605
+      ],
+      "cumple_OMS": false
+    },
+    "Montgomery:yolo": {
+      "n": 138,
+      "umbral": 0.1944,
+      "AUC": 0.9088,
+      "AUC_IC95": [
+        0.8504,
+        0.9591
+      ],
+      "sensibilidad": 0.6034,
+      "sens_IC95": [
+        0.4717,
+        0.7344
+      ],
+      "especificidad": 1.0,
+      "espec_IC95": [
+        1.0,
+        1.0
+      ],
+      "cumple_OMS": false
+    },
+    "Montgomery:densenet_xrv": {
+      "n": 138,
+      "umbral": 0.7468,
+      "AUC": 0.5155,
+      "AUC_IC95": [
+        0.4205,
+        0.616
+      ],
+      "sensibilidad": 0.0345,
+      "sens_IC95": [
+        0.0,
+        0.0909
+      ],
+      "especificidad": 0.9875,
+      "espec_IC95": [
+        0.96,
+        1.0
+      ],
+      "cumple_OMS": false
+    },
+    "Montgomery:effnet_b0": {
+      "n": 138,
+      "umbral": 0.9985,
+      "AUC": 0.6655,
+      "AUC_IC95": [
+        0.5707,
+        0.7616
+      ],
+      "sensibilidad": 0.2069,
+      "sens_IC95": [
+        0.1111,
+        0.3148
+      ],
+      "especificidad": 0.925,
+      "espec_IC95": [
+        0.8642,
+        0.9753
+      ],
+      "cumple_OMS": false
+    },
+    "ambas:yolo": {
+      "n": 800,
+      "umbral": 0.1944,
+      "AUC": 0.9548,
+      "AUC_IC95": [
+        0.9405,
+        0.9676
+      ],
+      "sensibilidad": 0.6523,
+      "sens_IC95": [
+        0.6071,
+        0.6985
+      ],
+      "especificidad": 0.9877,
+      "espec_IC95": [
+        0.9763,
+        0.9975
+      ],
+      "cumple_OMS": false
+    },
+    "ambas:densenet_xrv": {
+      "n": 800,
+      "umbral": 0.7468,
+      "AUC": 0.5246,
+      "AUC_IC95": [
+        0.484,
+        0.5655
+      ],
+      "sensibilidad": 0.8046,
+      "sens_IC95": [
+        0.7647,
+        0.8442
+      ],
+      "especificidad": 0.2463,
+      "espec_IC95": [
+        0.205,
+        0.2881
+      ],
+      "cumple_OMS": false
+    },
+    "ambas:effnet_b0": {
+      "n": 800,
+      "umbral": 0.9985,
+      "AUC": 0.4507,
+      "AUC_IC95": [
+        0.408,
+        0.4903
+      ],
+      "sensibilidad": 0.6371,
+      "sens_IC95": [
+        0.5867,
+        0.6825
+      ],
+      "especificidad": 0.2833,
+      "espec_IC95": [
+        0.243,
+        0.3281
+      ],
+      "cumple_OMS": false
+    }
+  },
+  "externo_quitadas_casi_duplicado": 0,
+  "fuga": {
+    "grupos": {
+      "AP50": 0.6634,
+      "AUC": 0.9818
+    },
+    "ingenua": {
+      "AP50": 0.6976,
+      "AUC": 0.9892,
+      "test_con_duplicado_en_train": 31,
+      "grupos_partidos": 75
+    }
+  },
+  "CE4": {
+    "densenet_xrv:eigencam": {
+      "pointing": 0.2333,
+      "IC95": [
+        0.1583,
+        0.3083
+      ],
+      "iou": 0.136,
+      "energia": 0.1666,
+      "n": 120
+    },
+    "densenet_xrv:gradcam": {
+      "pointing": 0.225,
+      "IC95": [
+        0.1583,
+        0.3
+      ],
+      "iou": 0.1596,
+      "energia": 0.1412,
+      "n": 120
+    },
+    "densenet_xrv:gradcampp": {
+      "pointing": 0.225,
+      "IC95": [
+        0.15,
+        0.3
+      ],
+      "iou": 0.1653,
+      "energia": 0.1504,
+      "n": 120
+    },
+    "effnet_b0:eigencam": {
+      "pointing": 0.3833,
+      "IC95": [
+        0.2917,
+        0.475
+      ],
+      "iou": 0.1537,
+      "energia": 0.2492,
+      "n": 120
+    },
+    "effnet_b0:gradcam": {
+      "pointing": 0.5917,
+      "IC95": [
+        0.5,
+        0.675
+      ],
+      "iou": 0.2004,
+      "energia": 0.1472,
+      "n": 120
+    },
+    "effnet_b0:gradcampp": {
+      "pointing": 0.5833,
+      "IC95": [
+        0.4917,
+        0.675
+      ],
+      "iou": 0.1978,
+      "energia": 0.1469,
+      "n": 120
+    },
+    "yolo": {
+      "pointing": 0.925,
+      "IC95": [
+        0.875,
+        0.9667
+      ],
+      "iou": 0.538,
+      "energia": null,
+      "n": 120
+    }
+  },
+  "CE4_cumple": 0.0,
+  "mejor_explicacion": "effnet_b0:gradcam",
+  "PC1": {
+    "iou_yolo": 0.538,
+    "iou_mejor_explicacion": 0.2004,
+    "n": 120,
+    "wilcoxon_p": 1.7987283199594302e-17
+  },
+  "PC2": {
+    "iou_aciertos": 0.2016,
+    "iou_errores": 0.0583,
+    "n_aciertos": 119,
+    "n_errores": 1,
+    "mannwhitney_p": 0.31183368566879377
+  }
+}

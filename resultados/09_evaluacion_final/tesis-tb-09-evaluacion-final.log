@@ -1,0 +1,51 @@
+[{"stream_name":"stdout","time":50.528377456,"data":"## Tabla A. Detección de lesiones (test interno)\n"}
+,{"stream_name":"stdout","time":50.528504581,"data":"\n"}
+,{"stream_name":"stdout","time":50.528510097,"data":"| Modelo | AP50 [IC 95 %] | ¿CE2 (≥ 0,50)? |\n"}
+,{"stream_name":"stdout","time":50.528512946,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":50.528516399,"data":"| YOLO11s | 0.684 [0.610–0.765] | Sí |\n"}
+,{"stream_name":"stdout","time":50.528520239,"data":"\n"}
+,{"stream_name":"stdout","time":50.528523549,"data":"## Tabla B. Tamizaje por imagen: TB sí o no\n"}
+,{"stream_name":"stdout","time":50.528527297,"data":"\n"}
+,{"stream_name":"stdout","time":50.528530903000004,"data":"| Conjunto | Modelo | n | AUC [IC 95 %] | Sensibilidad [IC 95 %] | Especificidad [IC 95 %] | ¿Perfil OMS? |\n"}
+,{"stream_name":"stdout","time":50.528535055,"data":"|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":50.528538991,"data":"| Interno | yolo | 1260 | 0.982 [0.965–0.994] | 0.825 [0.752–0.892] | 0.990 [0.983–0.995] | No |\n"}
+,{"stream_name":"stdout","time":50.528542828,"data":"| Interno | densenet_xrv | 1260 | 0.997 [0.994–0.999] | 0.908 [0.852–0.955] | 0.996 [0.991–0.999] | Sí |\n"}
+,{"stream_name":"stdout","time":50.528546963,"data":"| Interno | effnet_b0 | 1260 | 1.000 [0.999–1.000] | 0.917 [0.862–0.965] | 1.000 [1.000–1.000] | Sí |\n"}
+,{"stream_name":"stdout","time":50.528550902,"data":"| Externo | Shenzhen:yolo | 662 | 0.962 [0.949–0.975] | 0.661 [0.610–0.709] | 0.985 [0.969–0.997] | No |\n"}
+,{"stream_name":"stdout","time":50.528554803,"data":"| Externo | Shenzhen:densenet_xrv | 662 | 0.497 [0.452–0.540] | 0.938 [0.910–0.963] | 0.064 [0.040–0.093] | No |\n"}
+,{"stream_name":"stdout","time":50.528558675,"data":"| Externo | Shenzhen:effnet_b0 | 662 | 0.386 [0.342–0.430] | 0.711 [0.661–0.758] | 0.126 [0.090–0.161] | No |\n"}
+,{"stream_name":"stdout","time":50.528562791,"data":"| Externo | Montgomery:yolo | 138 | 0.909 [0.850–0.959] | 0.603 [0.472–0.734] | 1.000 [1.000–1.000] | No |\n"}
+,{"stream_name":"stdout","time":50.528566679,"data":"| Externo | Montgomery:densenet_xrv | 138 | 0.515 [0.420–0.616] | 0.035 [0.000–0.091] | 0.988 [0.960–1.000] | No |\n"}
+,{"stream_name":"stdout","time":50.528570981,"data":"| Externo | Montgomery:effnet_b0 | 138 | 0.665 [0.571–0.762] | 0.207 [0.111–0.315] | 0.925 [0.864–0.975] | No |\n"}
+,{"stream_name":"stdout","time":50.528575046,"data":"| Externo | ambas:yolo | 800 | 0.955 [0.941–0.968] | 0.652 [0.607–0.699] | 0.988 [0.976–0.998] | No |\n"}
+,{"stream_name":"stdout","time":50.528579,"data":"| Externo | ambas:densenet_xrv | 800 | 0.525 [0.484–0.566] | 0.805 [0.765–0.844] | 0.246 [0.205–0.288] | No |\n"}
+,{"stream_name":"stdout","time":50.528582865,"data":"| Externo | ambas:effnet_b0 | 800 | 0.451 [0.408–0.490] | 0.637 [0.587–0.682] | 0.283 [0.243–0.328] | No |\n"}
+,{"stream_name":"stdout","time":50.528587016,"data":"\n"}
+,{"stream_name":"stdout","time":50.528590269,"data":"## Tabla C. Explicaciones frente a las cajas de los radiólogos\n"}
+,{"stream_name":"stdout","time":50.528594629,"data":"\n"}
+,{"stream_name":"stdout","time":50.528625384,"data":"| Fuente | n | Pointing game [IC 95 %] | IoU | Energía en caja |\n"}
+,{"stream_name":"stdout","time":50.52863112,"data":"|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":50.528634742,"data":"| yolo | 120 | 0.925 [0.875–0.967] | 0.538 | — |\n"}
+,{"stream_name":"stdout","time":50.528638621,"data":"| effnet_b0:gradcam | 120 | 0.592 [0.500–0.675] | 0.200 | 0.147 |\n"}
+,{"stream_name":"stdout","time":50.528642527,"data":"| effnet_b0:gradcampp | 120 | 0.583 [0.492–0.675] | 0.198 | 0.147 |\n"}
+,{"stream_name":"stdout","time":50.528660177,"data":"| effnet_b0:eigencam | 120 | 0.383 [0.292–0.475] | 0.154 | 0.249 |\n"}
+,{"stream_name":"stdout","time":50.528664558,"data":"| densenet_xrv:eigencam | 120 | 0.233 [0.158–0.308] | 0.136 | 0.167 |\n"}
+,{"stream_name":"stdout","time":50.528668381,"data":"| densenet_xrv:gradcam | 120 | 0.225 [0.158–0.300] | 0.160 | 0.141 |\n"}
+,{"stream_name":"stdout","time":50.528672144,"data":"| densenet_xrv:gradcampp | 120 | 0.225 [0.150–0.300] | 0.165 | 0.15 |\n"}
+,{"stream_name":"stdout","time":50.528675958,"data":"\n"}
+,{"stream_name":"stdout","time":50.528680339,"data":"PC1 (Wilcoxon, IoU YOLO 0.538 vs effnet_b0:gradcam 0.2004): p = 1.7987283199594302e-17\n"}
+,{"stream_name":"stdout","time":50.528684157,"data":"PC2 (Mann-Whitney, IoU aciertos 0.2016 vs errores 0.0583): p = 0.31183368566879377\n"}
+,{"stream_name":"stdout","time":50.528688157,"data":"\n"}
+,{"stream_name":"stdout","time":50.528691856,"data":"## Tabla D. Efecto de la fuga (EXP-003 vs EXP-003b)\n"}
+,{"stream_name":"stdout","time":50.528694552,"data":"\n"}
+,{"stream_name":"stdout","time":50.528697573,"data":"| Partición | AP50 | AUC | Test con duplicado en train |\n"}
+,{"stream_name":"stdout","time":50.528701644,"data":"|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":50.528704978,"data":"| Por grupos (sin fuga) | 0.6634 | 0.9818 | 0 |\n"}
+,{"stream_name":"stdout","time":50.52870872,"data":"| Ingenua (por imagen) | 0.6976 | 0.9892 | 31 |\n"}
+,{"stream_name":"stderr","time":53.662536798,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":53.662573362,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":54.002922373,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":54.002949425,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":56.237440707,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":57.527870532,"data":"[NbConvertApp] Writing 342103 bytes to __results__.html\n"}
+]
