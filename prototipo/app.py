@@ -73,10 +73,16 @@ def analizar(imagen):
         d.rectangle([x0, y0, x1, y1], outline=(255, 40, 40), width=3)
         d.text((x0 + 3, max(0, y0 - 12)), f"TB {c:.2f}", fill=(255, 40, 40))
 
-    sospecha = p[2] >= CFG["umbral_clasificador"] or len(det.boxes) > 0
+    u = CFG["umbral_clasificador"]
+    if p[2] >= u or len(det.boxes) > 0:
+        decision = "⚠️ Sospecha de tuberculosis: derivar a evaluación"
+    elif p[2] >= 0.5:
+        decision = "🟡 Resultado indeterminado: la probabilidad de TB es alta, pero no supera el umbral de tamizaje. Revisar"
+    else:
+        decision = "✅ Sin hallazgos sugestivos de TB"
     seg = time.time() - t0
-    texto = (f"**{'⚠️ Sospecha de tuberculosis: derivar a evaluación' if sospecha else '✅ Sin hallazgos sugestivos de TB'}**\n\n"
-             f"- Probabilidad de TB (clasificador): {p[2]:.1%} (umbral {CFG['umbral_clasificador']:.2f})\n"
+    texto = (f"### {decision}\n\n"
+             f"- Probabilidad de TB (clasificador): {p[2]:.1%} · umbral de tamizaje elegido en validación: {u:.4f}\n"
              f"- Lesiones marcadas por el detector: {len(det.boxes)}\n"
              f"- Tiempo de respuesta: {seg:.1f} s\n\n"
              "_Herramienta académica de apoyo al tamizaje. No reemplaza el diagnóstico médico._")
@@ -89,14 +95,18 @@ with gr.Blocks(title="Tamizaje de TB en radiografías de tórax") as demo:
                 "marca las posibles lesiones de TB y muestra en qué zonas se fijó el clasificador.\n\n"
                 "Tesis UNMSM-FISI, 2026 · Detector YOLO11 + clasificador " + CFG["clasificador"] + " + Grad-CAM.")
     with gr.Row():
-        entrada = gr.Image(type="pil", label="Radiografía", height=380)
         with gr.Column():
-            probs = gr.Label(label="Probabilidad por clase", num_top_classes=3)
-            texto = gr.Markdown()
+            entrada = gr.Image(type="pil", label="Radiografía (se analiza al subirla)", height=380)
+            boton = gr.Button("Analizar de nuevo", variant="primary")
+        with gr.Column():
+            texto = gr.Markdown("Sube una radiografía para ver el resultado.")
+            probs = gr.Label(label="Salida del clasificador por clase (probabilidad sin calibrar)", num_top_classes=3)
     with gr.Row():
         salida_cajas = gr.Image(label="Lesiones detectadas (YOLO)", height=380)
         salida_mapa = gr.Image(label="Mapa de calor (Grad-CAM, clase TB)", height=380)
-    gr.Button("Analizar", variant="primary").click(analizar, entrada, [probs, salida_cajas, salida_mapa, texto])
+    salidas = [probs, salida_cajas, salida_mapa, texto]
+    entrada.upload(analizar, entrada, salidas)
+    boton.click(analizar, entrada, salidas)
 
 if __name__ == "__main__":
     demo.launch()
