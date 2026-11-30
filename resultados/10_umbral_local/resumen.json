@@ -1,0 +1,846 @@
+{
+  "experimento": "EXP-010",
+  "repeticiones": 500,
+  "resultados": {
+    "ambas:yolo:n50:meta0.9": {
+      "AUC": 0.9548,
+      "umbral_interno_sens_espec": [
+        0.652,
+        0.988
+      ],
+      "sensibilidad": [
+        0.889,
+        0.728,
+        0.981
+      ],
+      "especificidad": [
+        0.887,
+        0.591,
+        0.98
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:yolo:n50:meta0.93": {
+      "AUC": 0.9548,
+      "umbral_interno_sens_espec": [
+        0.652,
+        0.988
+      ],
+      "sensibilidad": [
+        0.94,
+        0.806,
+        1.0
+      ],
+      "especificidad": [
+        0.773,
+        0.0,
+        0.944
+      ],
+      "cumple_OMS_mediana": true
+    },
+    "ambas:yolo:n100:meta0.9": {
+      "AUC": 0.9548,
+      "umbral_interno_sens_espec": [
+        0.652,
+        0.988
+      ],
+      "sensibilidad": [
+        0.89,
+        0.773,
+        0.959
+      ],
+      "especificidad": [
+        0.89,
+        0.718,
+        0.952
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:yolo:n100:meta0.93": {
+      "AUC": 0.9548,
+      "umbral_interno_sens_espec": [
+        0.652,
+        0.988
+      ],
+      "sensibilidad": [
+        0.93,
+        0.849,
+        0.98
+      ],
+      "especificidad": [
+        0.809,
+        0.586,
+        0.928
+      ],
+      "cumple_OMS_mediana": true
+    },
+    "ambas:densenet_xrv:n50:meta0.9": {
+      "AUC": 0.7466,
+      "umbral_interno_sens_espec": [
+        0.619,
+        0.83
+      ],
+      "sensibilidad": [
+        0.897,
+        0.736,
+        0.978
+      ],
+      "especificidad": [
+        0.16,
+        0.039,
+        0.596
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:densenet_xrv:n50:meta0.93": {
+      "AUC": 0.7466,
+      "umbral_interno_sens_espec": [
+        0.619,
+        0.83
+      ],
+      "sensibilidad": [
+        0.932,
+        0.765,
+        0.989
+      ],
+      "especificidad": [
+        0.092,
+        0.03,
+        0.488
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:densenet_xrv:n100:meta0.9": {
+      "AUC": 0.7466,
+      "umbral_interno_sens_espec": [
+        0.619,
+        0.83
+      ],
+      "sensibilidad": [
+        0.892,
+        0.77,
+        0.959
+      ],
+      "especificidad": [
+        0.169,
+        0.069,
+        0.473
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:densenet_xrv:n100:meta0.93": {
+      "AUC": 0.7466,
+      "umbral_interno_sens_espec": [
+        0.619,
+        0.83
+      ],
+      "sensibilidad": [
+        0.927,
+        0.836,
+        0.983
+      ],
+      "especificidad": [
+        0.094,
+        0.037,
+        0.278
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:effnet_b0:n50:meta0.9": {
+      "AUC": 0.6343,
+      "umbral_interno_sens_espec": [
+        0.525,
+        0.645
+      ],
+      "sensibilidad": [
+        0.897,
+        0.734,
+        0.978
+      ],
+      "especificidad": [
+        0.197,
+        0.071,
+        0.365
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:effnet_b0:n50:meta0.93": {
+      "AUC": 0.6343,
+      "umbral_interno_sens_espec": [
+        0.525,
+        0.645
+      ],
+      "sensibilidad": [
+        0.938,
+        0.81,
+        0.993
+      ],
+      "especificidad": [
+        0.15,
+        0.025,
+        0.29
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:effnet_b0:n100:meta0.9": {
+      "AUC": 0.6343,
+      "umbral_interno_sens_espec": [
+        0.525,
+        0.645
+      ],
+      "sensibilidad": [
+        0.89,
+        0.779,
+        0.958
+      ],
+      "especificidad": [
+        0.205,
+        0.105,
+        0.305
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:effnet_b0:n100:meta0.93": {
+      "AUC": 0.6343,
+      "umbral_interno_sens_espec": [
+        0.525,
+        0.645
+      ],
+      "sensibilidad": [
+        0.924,
+        0.834,
+        0.983
+      ],
+      "especificidad": [
+        0.171,
+        0.063,
+        0.246
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:yolo+densenet:n50:meta0.9": {
+      "AUC": 0.9095,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.897,
+        0.719,
+        0.977
+      ],
+      "especificidad": [
+        0.756,
+        0.337,
+        0.911
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:yolo+densenet:n50:meta0.93": {
+      "AUC": 0.9095,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.935,
+        0.793,
+        0.992
+      ],
+      "especificidad": [
+        0.63,
+        0.104,
+        0.866
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:yolo+densenet:n100:meta0.9": {
+      "AUC": 0.9095,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.89,
+        0.773,
+        0.97
+      ],
+      "especificidad": [
+        0.767,
+        0.473,
+        0.875
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:yolo+densenet:n100:meta0.93": {
+      "AUC": 0.9095,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.926,
+        0.817,
+        0.983
+      ],
+      "especificidad": [
+        0.663,
+        0.291,
+        0.84
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:yolo+effnet:n50:meta0.9": {
+      "AUC": 0.8725,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.894,
+        0.74,
+        0.978
+      ],
+      "especificidad": [
+        0.604,
+        0.331,
+        0.839
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:yolo+effnet:n50:meta0.93": {
+      "AUC": 0.8725,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.935,
+        0.797,
+        0.992
+      ],
+      "especificidad": [
+        0.475,
+        0.191,
+        0.782
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:yolo+effnet:n100:meta0.9": {
+      "AUC": 0.8725,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.884,
+        0.775,
+        0.965
+      ],
+      "especificidad": [
+        0.618,
+        0.4,
+        0.798
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "ambas:yolo+effnet:n100:meta0.93": {
+      "AUC": 0.8725,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.927,
+        0.834,
+        0.98
+      ],
+      "especificidad": [
+        0.507,
+        0.327,
+        0.684
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:yolo:n50:meta0.9": {
+      "AUC": 0.9624,
+      "umbral_interno_sens_espec": [
+        0.661,
+        0.985
+      ],
+      "sensibilidad": [
+        0.897,
+        0.738,
+        0.976
+      ],
+      "especificidad": [
+        0.907,
+        0.71,
+        0.98
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:yolo:n50:meta0.93": {
+      "AUC": 0.9624,
+      "umbral_interno_sens_espec": [
+        0.661,
+        0.985
+      ],
+      "sensibilidad": [
+        0.932,
+        0.78,
+        1.0
+      ],
+      "especificidad": [
+        0.824,
+        0.0,
+        0.965
+      ],
+      "cumple_OMS_mediana": true
+    },
+    "Shenzhen:yolo:n100:meta0.9": {
+      "AUC": 0.9624,
+      "umbral_interno_sens_espec": [
+        0.661,
+        0.985
+      ],
+      "sensibilidad": [
+        0.89,
+        0.783,
+        0.965
+      ],
+      "especificidad": [
+        0.917,
+        0.766,
+        0.964
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:yolo:n100:meta0.93": {
+      "AUC": 0.9624,
+      "umbral_interno_sens_espec": [
+        0.661,
+        0.985
+      ],
+      "sensibilidad": [
+        0.927,
+        0.834,
+        0.979
+      ],
+      "especificidad": [
+        0.837,
+        0.696,
+        0.951
+      ],
+      "cumple_OMS_mediana": true
+    },
+    "Shenzhen:densenet_xrv:n50:meta0.9": {
+      "AUC": 0.8134,
+      "umbral_interno_sens_espec": [
+        0.72,
+        0.791
+      ],
+      "sensibilidad": [
+        0.902,
+        0.752,
+        0.979
+      ],
+      "especificidad": [
+        0.399,
+        0.053,
+        0.771
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:densenet_xrv:n50:meta0.93": {
+      "AUC": 0.8134,
+      "umbral_interno_sens_espec": [
+        0.72,
+        0.791
+      ],
+      "sensibilidad": [
+        0.932,
+        0.794,
+        0.994
+      ],
+      "especificidad": [
+        0.254,
+        0.02,
+        0.685
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:densenet_xrv:n100:meta0.9": {
+      "AUC": 0.8134,
+      "umbral_interno_sens_espec": [
+        0.72,
+        0.791
+      ],
+      "sensibilidad": [
+        0.888,
+        0.78,
+        0.963
+      ],
+      "especificidad": [
+        0.467,
+        0.187,
+        0.721
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:densenet_xrv:n100:meta0.93": {
+      "AUC": 0.8134,
+      "umbral_interno_sens_espec": [
+        0.72,
+        0.791
+      ],
+      "sensibilidad": [
+        0.927,
+        0.825,
+        0.986
+      ],
+      "especificidad": [
+        0.29,
+        0.051,
+        0.592
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:effnet_b0:n50:meta0.9": {
+      "AUC": 0.6247,
+      "umbral_interno_sens_espec": [
+        0.574,
+        0.574
+      ],
+      "sensibilidad": [
+        0.894,
+        0.748,
+        0.974
+      ],
+      "especificidad": [
+        0.13,
+        0.065,
+        0.331
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:effnet_b0:n50:meta0.93": {
+      "AUC": 0.6247,
+      "umbral_interno_sens_espec": [
+        0.574,
+        0.574
+      ],
+      "sensibilidad": [
+        0.936,
+        0.81,
+        0.994
+      ],
+      "especificidad": [
+        0.1,
+        0.043,
+        0.239
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:effnet_b0:n100:meta0.9": {
+      "AUC": 0.6247,
+      "umbral_interno_sens_espec": [
+        0.574,
+        0.574
+      ],
+      "sensibilidad": [
+        0.892,
+        0.78,
+        0.962
+      ],
+      "especificidad": [
+        0.141,
+        0.087,
+        0.261
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:effnet_b0:n100:meta0.93": {
+      "AUC": 0.6247,
+      "umbral_interno_sens_espec": [
+        0.574,
+        0.574
+      ],
+      "sensibilidad": [
+        0.927,
+        0.846,
+        0.979
+      ],
+      "especificidad": [
+        0.105,
+        0.062,
+        0.178
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:yolo+densenet:n50:meta0.9": {
+      "AUC": 0.9332,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.894,
+        0.723,
+        0.978
+      ],
+      "especificidad": [
+        0.831,
+        0.456,
+        0.942
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:yolo+densenet:n50:meta0.93": {
+      "AUC": 0.9332,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.932,
+        0.791,
+        0.994
+      ],
+      "especificidad": [
+        0.767,
+        0.203,
+        0.909
+      ],
+      "cumple_OMS_mediana": true
+    },
+    "Shenzhen:yolo+densenet:n100:meta0.9": {
+      "AUC": 0.9332,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.888,
+        0.778,
+        0.96
+      ],
+      "especificidad": [
+        0.842,
+        0.715,
+        0.913
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:yolo+densenet:n100:meta0.93": {
+      "AUC": 0.9332,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.927,
+        0.832,
+        0.983
+      ],
+      "especificidad": [
+        0.79,
+        0.428,
+        0.884
+      ],
+      "cumple_OMS_mediana": true
+    },
+    "Shenzhen:yolo+effnet:n50:meta0.9": {
+      "AUC": 0.8815,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.9,
+        0.722,
+        0.981
+      ],
+      "especificidad": [
+        0.588,
+        0.347,
+        0.856
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:yolo+effnet:n50:meta0.93": {
+      "AUC": 0.8815,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.936,
+        0.801,
+        0.99
+      ],
+      "especificidad": [
+        0.532,
+        0.266,
+        0.789
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:yolo+effnet:n100:meta0.9": {
+      "AUC": 0.8815,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.888,
+        0.783,
+        0.967
+      ],
+      "especificidad": [
+        0.63,
+        0.435,
+        0.803
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Shenzhen:yolo+effnet:n100:meta0.93": {
+      "AUC": 0.8815,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.927,
+        0.829,
+        0.983
+      ],
+      "especificidad": [
+        0.543,
+        0.348,
+        0.75
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Montgomery:yolo:n50:meta0.9": {
+      "AUC": 0.9088,
+      "umbral_interno_sens_espec": [
+        0.603,
+        1.0
+      ],
+      "sensibilidad": [
+        0.879,
+        0.697,
+        1.0
+      ],
+      "especificidad": [
+        0.764,
+        0.0,
+        0.909
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Montgomery:yolo:n50:meta0.93": {
+      "AUC": 0.9088,
+      "umbral_interno_sens_espec": [
+        0.603,
+        1.0
+      ],
+      "sensibilidad": [
+        0.939,
+        0.758,
+        1.0
+      ],
+      "especificidad": [
+        0.436,
+        0.0,
+        0.836
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Montgomery:densenet_xrv:n50:meta0.9": {
+      "AUC": 0.5228,
+      "umbral_interno_sens_espec": [
+        0.034,
+        0.988
+      ],
+      "sensibilidad": [
+        0.909,
+        0.727,
+        1.0
+      ],
+      "especificidad": [
+        0.164,
+        0.109,
+        0.246
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Montgomery:densenet_xrv:n50:meta0.93": {
+      "AUC": 0.5228,
+      "umbral_interno_sens_espec": [
+        0.034,
+        0.988
+      ],
+      "sensibilidad": [
+        0.939,
+        0.758,
+        1.0
+      ],
+      "especificidad": [
+        0.145,
+        0.073,
+        0.218
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Montgomery:effnet_b0:n50:meta0.9": {
+      "AUC": 0.6595,
+      "umbral_interno_sens_espec": [
+        0.241,
+        0.938
+      ],
+      "sensibilidad": [
+        0.909,
+        0.697,
+        1.0
+      ],
+      "especificidad": [
+        0.218,
+        0.018,
+        0.364
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Montgomery:effnet_b0:n50:meta0.93": {
+      "AUC": 0.6595,
+      "umbral_interno_sens_espec": [
+        0.241,
+        0.938
+      ],
+      "sensibilidad": [
+        0.939,
+        0.758,
+        1.0
+      ],
+      "especificidad": [
+        0.091,
+        0.0,
+        0.319
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Montgomery:yolo+densenet:n50:meta0.9": {
+      "AUC": 0.8593,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.909,
+        0.697,
+        1.0
+      ],
+      "especificidad": [
+        0.673,
+        0.164,
+        0.836
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Montgomery:yolo+densenet:n50:meta0.93": {
+      "AUC": 0.8593,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.939,
+        0.788,
+        1.0
+      ],
+      "especificidad": [
+        0.4,
+        0.027,
+        0.773
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Montgomery:yolo+effnet:n50:meta0.9": {
+      "AUC": 0.8636,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.879,
+        0.667,
+        1.0
+      ],
+      "especificidad": [
+        0.6,
+        0.091,
+        0.836
+      ],
+      "cumple_OMS_mediana": false
+    },
+    "Montgomery:yolo+effnet:n50:meta0.93": {
+      "AUC": 0.8636,
+      "umbral_interno_sens_espec": null,
+      "sensibilidad": [
+        0.939,
+        0.758,
+        1.0
+      ],
+      "especificidad": [
+        0.491,
+        0.073,
+        0.709
+      ],
+      "cumple_OMS_mediana": false
+    }
+  }
+}
