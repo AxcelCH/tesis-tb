@@ -70,11 +70,22 @@ for i in range(0, len(df), 32):
         s.append(float(r.boxes.conf.max()) if len(r.boxes) else 0.0)
 df["yolo"] = s
 
+DIAG = []
 def tensor(ruta):
-    im = Image.open(ruta).convert("L").resize((IMG, IMG), Image.BILINEAR)
-    return torch.from_numpy(np.asarray(im, dtype=np.float32) / 255.0)[None]
+    """Carga robusta: respeta 16 bits y RGB (convert("L") satura las imágenes de 16 bits)."""
+    with Image.open(ruta) as im:
+        modo = im.mode; a = np.asarray(im).astype(np.float32)
+    if a.ndim == 3:
+        a = a[..., :3].mean(-1)
+    a = a / (65535.0 if a.max() > 255 else 255.0)
+    DIAG.append({"modo": modo, "media": float(a.mean()), "max": float(a.max())})
+    im = Image.fromarray(a, mode="F").resize((IMG, IMG), Image.BILINEAR)
+    return torch.from_numpy(np.clip(np.asarray(im, dtype=np.float32), 0, 1))[None]
 
 X = torch.stack([tensor(p) for p in df.ruta])
+diag = pd.DataFrame(DIAG); diag["fuente"] = df.fuente.values
+res_diag = {f: {"modos": d.modo.value_counts().to_dict(), "media": round(d.media.mean(), 3), "max": round(d["max"].mean(), 3)}
+            for f, d in diag.groupby("fuente")}
 for tipo in r04["modelos"]:
     m = Clf(tipo).to(DEV).eval()
     m.load_state_dict(torch.load(buscar(f"clf_{tipo}.pt")[0], map_location=DEV))
@@ -84,12 +95,23 @@ for tipo in r04["modelos"]:
             P.append(F.softmax(m(X[i:i + 32].to(DEV)), 1)[:, 2].cpu())
     df[tipo] = torch.cat(P).numpy()
 
+# ------------------------------------------------------------- 2b. Control: mismo cargador sobre el test interno de TBX11K
+control = {}
+pt = pd.read_csv(buscar("prob_effnet_b0_test.csv")[0])
+Xc = torch.stack([tensor(os.path.join(DIR_TBX, f)) for f in pt.fname]); DIAG.clear()
+for tipo in r04["modelos"]:
+    m = Clf(tipo).to(DEV).eval(); m.load_state_dict(torch.load(buscar(f"clf_{tipo}.pt")[0], map_location=DEV))
+    with torch.no_grad():
+        pc = torch.cat([F.softmax(m(Xc[i:i + 32].to(DEV)), 1)[:, 2].cpu() for i in range(0, len(Xc), 32)]).numpy()
+    control[tipo] = round(float(roc_auc_score((pt.y == 2).astype(int), pc)), 4)
+print("Control interno (AUC TB con el mismo cargador):", control, flush=True)
+
 # ------------------------------------------------------------- 3. Métricas con el umbral de validación interna
 UMB = {"yolo": r03["imagen_test"]["umbral_elegido_en_val"], **{k: v["umbral_tb_val"] for k, v in r04["modelos"].items()}}
-res = {"experimento": "EXP-008", "externas_total": len(ext), "quitadas_casi_duplicado": int(len(quitadas)),
+res = {"experimento": "EXP-008", "version": 2, "diagnostico_carga": res_diag, "externas_total": len(ext), "quitadas_casi_duplicado": int(len(quitadas)),
        "quitadas_por_fuente": quitadas.fuente.value_counts().to_dict(),
        "evaluadas": {f"{f}:{'tb' if y else 'normal'}": int(n) for (f, y), n in df.groupby(["fuente", "y"]).size().items()},
-       "umbrales": UMB, "metricas": {}}
+       "umbrales": UMB, "control_auc_tbx_test": control, "metricas": {}}
 for sub, d in [("Shenzhen", df[df.fuente == "Shenzhen"]), ("Montgomery", df[df.fuente == "Montgomery"]), ("ambas", df)]:
     for mod, u in UMB.items():
         pred = d[mod] >= u
