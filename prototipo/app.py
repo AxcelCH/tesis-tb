@@ -37,14 +37,22 @@ class Clf(nn.Module):
         return self.head(F.adaptive_avg_pool2d(F.relu(self.body(x)), 1).flatten(1))
 
 
-DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+# Todo corre en CPU (≈3 s por imagen): así el prototipo no depende de la cuota diaria de ZeroGPU,
+# que en cuentas gratuitas se agota en pocos minutos de uso.
+DEV = torch.device("cpu")
+torch.set_num_threads(2)
 clf = Clf(CFG["clasificador"]).eval()
 clf.load_state_dict(torch.load(CFG["pesos_clasificador"], map_location="cpu"))
 clf.to(DEV)
 yolo = YOLO(CFG["pesos_yolo"])   # el detector corre en CPU (~0,5 s a 512 px)
 
 
-@spaces.GPU(duration=20)
+@spaces.GPU(duration=5)
+def _gpu_no_usado():
+    """ZeroGPU exige al menos una función decorada al iniciar; esta nunca se llama."""
+    return None
+
+
 def clasificar(x):
     """Probabilidades y mapa Grad-CAM de la clase TB. Devuelve solo arreglos numpy (cruzan el límite de proceso)."""
     x = x.to(DEV)
