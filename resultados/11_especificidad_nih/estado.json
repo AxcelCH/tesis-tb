@@ -1,1 +1,14 @@
-{"experimento":"11_especificidad_nih","kernel":"jeremicortez/tesis-tb-11-especificidad-nih","estado":"lanzado","lanzado":"2026-12-01T15:20:27Z"}
+{
+  "experimento": "11_especificidad_nih",
+  "kernel": "jeremicortez/tesis-tb-11-especificidad-nih",
+  "estado": "completado",
+  "lanzado": "2026-12-01T15:20:27Z",
+  "revisado": "2026-12-01T17:50:54Z",
+  "terminado": "2026-12-01T17:50:56Z",
+  "archivos": [
+    "resumen.json",
+    "puntajes_nih.csv",
+    "tesis-tb-11-especificidad-nih.log"
+  ],
+  "omitidos": []
+}

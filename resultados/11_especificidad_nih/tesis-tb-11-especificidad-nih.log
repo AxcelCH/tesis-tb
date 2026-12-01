@@ -1,0 +1,44 @@
+[{"stream_name":"stdout","time":30.626435518,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
+,{"stream_name":"stdout","time":30.626494334,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":30.626501222999998,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings\n"}
+,{"stream_name":"stdout","time":42.195139687,"data":"{'sin_hallazgos': 1000, 'hallazgos_similares': 1000}\n"}
+,{"stream_name":"stdout","time":325.361167199,"data":"Downloading weights...\n"}
+,{"stream_name":"stdout","time":325.361212408,"data":"If this fails you can run `wget https://github.com/mlmed/torchxrayvision/releases/download/v1/nih-pc-chex-mimic_ch-google-openi-kaggle-densenet121-d121-tw-lr001-rot45-tr15-sc15-seed0-best.pt -O /root/.torchxrayvision/models_data/nih-pc-chex-mimic_ch-google-openi-kaggle-densenet121-d121-tw-lr001-rot45-tr15-sc15-seed0-best.pt`\n"}
+,{"stream_name":"stdout","time":326.051688716,"data":"\r[█.................................................]\r[███...............................................]\r[█████.............................................]\r[███████...........................................]\r[█████████.........................................]\r[███████████.......................................]\r[████████████......................................]\r[██████████████....................................]\r[████████████████..................................]\r[██████████████████................................]\r[████████████████████..............................]\r[██████████████████████............................]\r[████████████████████████..........................]\r[█████████████████████████.........................]\r[███████████████████████████.......................]\r[█████████████████████████████.....................]\r[███████████████████████████████...................]\r[█████████████████████████████████.................]\r[███████████████████████████████████...............]\r[████████████████████████████████████..............]\r[██████████████████████████████████████............]\r[████████████████████████████████████████..........]\r[██████████████████████████████████████████........]\r[████████████████████████████████████████████......]\r[██████████████████████████████████████████████....]\r[████████████████████████████████████████████████..]\r[█████████████████████████████████████████████████.]\r[██████████████████████████████████████████████████]\n"}
+,{"stream_name":"stdout","time":355.234685223,"data":"{\n"}
+,{"stream_name":"stdout","time":355.23476172,"data":"  \"experimento\": \"EXP-011\",\n"}
+,{"stream_name":"stdout","time":355.234768573,"data":"  \"n\": {\n"}
+,{"stream_name":"stdout","time":355.234772808,"data":"    \"sin_hallazgos\": 1000,\n"}
+,{"stream_name":"stdout","time":355.234776772,"data":"    \"hallazgos_similares\": 1000\n"}
+,{"stream_name":"stdout","time":355.234781297,"data":"  },\n"}
+,{"stream_name":"stdout","time":355.234787133,"data":"  \"umbrales_val\": {\n"}
+,{"stream_name":"stdout","time":355.234794961,"data":"    \"yolo\": 0.1944,\n"}
+,{"stream_name":"stdout","time":355.2347978,"data":"    \"densenet_xrv\": 0.7468,\n"}
+,{"stream_name":"stdout","time":355.234800484,"data":"    \"effnet_b0\": 0.9985\n"}
+,{"stream_name":"stdout","time":355.234803253,"data":"  },\n"}
+,{"stream_name":"stdout","time":355.234805799,"data":"  \"tasa_positivos_TB\": {\n"}
+,{"stream_name":"stdout","time":355.234808693,"data":"    \"sin_hallazgos:yolo\": 0.033,\n"}
+,{"stream_name":"stdout","time":355.2348114,"data":"    \"sin_hallazgos:densenet_xrv\": 0.144,\n"}
+,{"stream_name":"stdout","time":355.234814107,"data":"    \"sin_hallazgos:effnet_b0\": 0.066,\n"}
+,{"stream_name":"stdout","time":355.234816787,"data":"    \"hallazgos_similares:yolo\": 0.087,\n"}
+,{"stream_name":"stdout","time":355.234820298,"data":"    \"hallazgos_similares:densenet_xrv\": 0.133,\n"}
+,{"stream_name":"stdout","time":355.234840626,"data":"    \"hallazgos_similares:effnet_b0\": 0.08,\n"}
+,{"stream_name":"stdout","time":355.234845401,"data":"    \"todas:yolo\": 0.06,\n"}
+,{"stream_name":"stdout","time":355.234849969,"data":"    \"todas:densenet_xrv\": 0.1385,\n"}
+,{"stream_name":"stdout","time":355.234854557,"data":"    \"todas:effnet_b0\": 0.073,\n"}
+,{"stream_name":"stdout","time":355.234859262,"data":"    \"Consolidation:yolo\": 0.1154,\n"}
+,{"stream_name":"stdout","time":355.234864018,"data":"    \"Infiltration:yolo\": 0.0768,\n"}
+,{"stream_name":"stdout","time":355.234868122,"data":"    \"Fibrosis:yolo\": 0.127,\n"}
+,{"stream_name":"stdout","time":355.234872031,"data":"    \"Nodule:yolo\": 0.1169,\n"}
+,{"stream_name":"stdout","time":355.234875924,"data":"    \"Mass:yolo\": 0.1042,\n"}
+,{"stream_name":"stdout","time":355.234879902,"data":"    \"Pleural_Thickening:yolo\": 0.124\n"}
+,{"stream_name":"stdout","time":355.234883976,"data":"  },\n"}
+,{"stream_name":"stdout","time":355.234887724,"data":"  \"tiempo_min\": 5.9\n"}
+,{"stream_name":"stdout","time":355.234892325,"data":"}\n"}
+,{"stream_name":"stderr","time":363.915365667,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":363.915408076,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":364.175951399,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":364.175987078,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":365.008680649,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":366.103217521,"data":"[NbConvertApp] Writing 306255 bytes to __results__.html\n"}
+]

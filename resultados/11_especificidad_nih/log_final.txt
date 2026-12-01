@@ -1,0 +1,40 @@
+[██████████████████████████████████████████████....]
+[████████████████████████████████████████████████..]
+[█████████████████████████████████████████████████.]
+[██████████████████████████████████████████████████]
+{
+  "experimento": "EXP-011",
+  "n": {
+    "sin_hallazgos": 1000,
+    "hallazgos_similares": 1000
+  },
+  "umbrales_val": {
+    "yolo": 0.1944,
+    "densenet_xrv": 0.7468,
+    "effnet_b0": 0.9985
+  },
+  "tasa_positivos_TB": {
+    "sin_hallazgos:yolo": 0.033,
+    "sin_hallazgos:densenet_xrv": 0.144,
+    "sin_hallazgos:effnet_b0": 0.066,
+    "hallazgos_similares:yolo": 0.087,
+    "hallazgos_similares:densenet_xrv": 0.133,
+    "hallazgos_similares:effnet_b0": 0.08,
+    "todas:yolo": 0.06,
+    "todas:densenet_xrv": 0.1385,
+    "todas:effnet_b0": 0.073,
+    "Consolidation:yolo": 0.1154,
+    "Infiltration:yolo": 0.0768,
+    "Fibrosis:yolo": 0.127,
+    "Nodule:yolo": 0.1169,
+    "Mass:yolo": 0.1042,
+    "Pleural_Thickening:yolo": 0.124
+  },
+  "tiempo_min": 5.9
+}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 306255 bytes to __results__.html
