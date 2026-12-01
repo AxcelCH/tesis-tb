@@ -1,0 +1,151 @@
+{
+  "experimento": "EXP-011b",
+  "umbral_validacion": {
+    "sin_hallazgos:yolo": {
+      "especificidad": 0.967,
+      "IC95": [
+        0.954,
+        0.976
+      ],
+      "n": 1000
+    },
+    "hallazgos_similares:yolo": {
+      "especificidad": 0.913,
+      "IC95": [
+        0.894,
+        0.929
+      ],
+      "n": 1000
+    },
+    "todas:yolo": {
+      "especificidad": 0.94,
+      "IC95": [
+        0.929,
+        0.95
+      ],
+      "n": 2000
+    },
+    "sin_hallazgos:densenet_xrv": {
+      "especificidad": 0.856,
+      "IC95": [
+        0.833,
+        0.876
+      ],
+      "n": 1000
+    },
+    "hallazgos_similares:densenet_xrv": {
+      "especificidad": 0.867,
+      "IC95": [
+        0.845,
+        0.887
+      ],
+      "n": 1000
+    },
+    "todas:densenet_xrv": {
+      "especificidad": 0.861,
+      "IC95": [
+        0.846,
+        0.876
+      ],
+      "n": 2000
+    },
+    "sin_hallazgos:effnet_b0": {
+      "especificidad": 0.934,
+      "IC95": [
+        0.917,
+        0.948
+      ],
+      "n": 1000
+    },
+    "hallazgos_similares:effnet_b0": {
+      "especificidad": 0.92,
+      "IC95": [
+        0.902,
+        0.935
+      ],
+      "n": 1000
+    },
+    "todas:effnet_b0": {
+      "especificidad": 0.927,
+      "IC95": [
+        0.915,
+        0.938
+      ],
+      "n": 2000
+    }
+  },
+  "umbral_recalibrado_n100_meta0.93": {
+    "sin_hallazgos:yolo": {
+      "especificidad": [
+        0.745,
+        0.502,
+        0.866
+      ],
+      "umbral_mediano": 0.007
+    },
+    "hallazgos_similares:yolo": {
+      "especificidad": [
+        0.62,
+        0.392,
+        0.743
+      ],
+      "umbral_mediano": 0.007
+    },
+    "todas:yolo": {
+      "especificidad": [
+        0.682,
+        0.447,
+        0.804
+      ],
+      "umbral_mediano": 0.007
+    },
+    "sin_hallazgos:densenet_xrv": {
+      "especificidad": [
+        0.102,
+        0.022,
+        0.435
+      ],
+      "umbral_mediano": 0.0139
+    },
+    "hallazgos_similares:densenet_xrv": {
+      "especificidad": [
+        0.11,
+        0.023,
+        0.445
+      ],
+      "umbral_mediano": 0.0139
+    },
+    "todas:densenet_xrv": {
+      "especificidad": [
+        0.106,
+        0.022,
+        0.44
+      ],
+      "umbral_mediano": 0.0139
+    },
+    "sin_hallazgos:effnet_b0": {
+      "especificidad": [
+        0.715,
+        0.53,
+        0.809
+      ],
+      "umbral_mediano": 0.7562
+    },
+    "hallazgos_similares:effnet_b0": {
+      "especificidad": [
+        0.708,
+        0.551,
+        0.8
+      ],
+      "umbral_mediano": 0.7562
+    },
+    "todas:effnet_b0": {
+      "especificidad": [
+        0.712,
+        0.541,
+        0.804
+      ],
+      "umbral_mediano": 0.7562
+    }
+  }
+}

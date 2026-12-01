@@ -33,6 +33,9 @@ resultados/<experimento>/  estado.json, resumen.json, gráficos y log_final.txt
 | `07_yolo11m` | EXP-007 | Variante YOLO11m | GPU T4 |
 | `08_prueba_externa` | EXP-008 | Shenzhen + Montgomery deduplicados (CE3 externo) | GPU T4 |
 | `09_evaluacion_final` | EXP-009 | IC 95 %, perfil OMS, PC1, PC2 y tablas finales | CPU |
+| `11_especificidad_nih` | EXP-011 | Falsos positivos de TB en 2000 radiografías NIH (sin hallazgos / hallazgos similares) | GPU T4 |
+| `analisis/umbral_local.py` | EXP-010 | Recalibración local del umbral con 50/100 radiografías externas | CPU (local) |
+| `analisis/especificidad_nih.py` | EXP-011b | Especificidad en NIH con umbral de validación y recalibrado | CPU (local) |
 
 **Cola automática:** `cola.json`. Al terminar cada experimento, `seguir.yml` publica un resumen en el issue "Avances" y lanza el siguiente.
 
@@ -42,3 +45,4 @@ resultados/<experimento>/  estado.json, resumen.json, gráficos y log_final.txt
 |---|---|---|
 | TBX11K (versión simplificada en Kaggle) | Entrenamiento, validación y test interno | Liu et al. (2020) · `vbookshelf/tbx11k-simplified` |
 | Shenzhen y Montgomery | Validación externa (a nivel de imagen) | Jaeger et al. (2014) · `kmader/pulmonary-chest-xray-abnormalities` |
+| NIH ChestX-ray14 | Especificidad frente a otras enfermedades (sin entrenar) | Wang et al. (2017) · `nih-chest-xrays/data` |
