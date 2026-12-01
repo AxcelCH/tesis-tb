@@ -1,0 +1,13 @@
+{
+  "id": "__KAGGLE_USER__/tesis-tb-11-especificidad-nih",
+  "title": "tesis-tb-11-especificidad-nih",
+  "code_file": "especificidad_nih.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["nih-chest-xrays/data"],
+  "competition_sources": [],
+  "kernel_sources": ["__KAGGLE_USER__/tesis-tb-03-yolo-baseline", "__KAGGLE_USER__/tesis-tb-04-clasificadores"]
+}
